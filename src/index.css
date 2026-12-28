@@ -18,6 +18,7 @@ body { margin: 0; background: var(--bg); }
 .app__header h1 { font-size: 20px; margin: 0 0 16px; }
 .app__body { display: flex; flex-direction: column; gap: 20px; }
 .app__hint, .app__detail { color: var(--muted); }
+.app__hint { text-align: center; }
 
 .form-graph { height: 340px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
 .form-graph .react-flow__handle { width: 9px; height: 9px; background: var(--surface); border: 2px solid #8b909a; }
@@ -38,7 +39,7 @@ body { margin: 0; background: var(--bg); }
 .form-node__kind { font-size: 13px; color: var(--muted); }
 .form-node__name { font-size: 18px; }
 
-.prefill-editor { max-width: 720px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+.prefill-editor { max-width: 720px; margin: 0 auto; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
 .prefill-editor__header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
 .prefill-editor__close { border: none; background: none; padding: 0 4px; font-size: 22px; line-height: 1; cursor: pointer; color: var(--muted); }
 .prefill-editor__close:hover { color: var(--text); }
