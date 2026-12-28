@@ -10,10 +10,11 @@ const node = (
   name: string,
   componentId: string,
   prerequisites: string[],
+  position: { x: number; y: number },
 ) => ({
   id,
   type: "form",
-  position: { x: 0, y: 0 },
+  position,
   data: {
     id: `bp_c_${id}`,
     component_key: id,
@@ -74,12 +75,12 @@ export const sampleGraph: BlueprintGraph = {
   description: "Automated test action",
   category: "Category 4",
   nodes: [
-    node(FORM_A, "Form A", FORM_1, []),
-    node(FORM_B, "Form B", FORM_2, [FORM_A]),
-    node(FORM_C, "Form C", FORM_3, [FORM_A]),
-    node(FORM_D, "Form D", FORM_1, [FORM_B]),
-    node(FORM_E, "Form E", FORM_1, [FORM_C]),
-    node(FORM_F, "Form F", FORM_1, [FORM_D, FORM_E]),
+    node(FORM_A, "Form A", FORM_1, [], { x: 494, y: 269 }),
+    node(FORM_B, "Form B", FORM_2, [FORM_A], { x: 781, y: 155 }),
+    node(FORM_C, "Form C", FORM_3, [FORM_A], { x: 779, y: 362 }),
+    node(FORM_D, "Form D", FORM_1, [FORM_B], { x: 1093, y: 155 }),
+    node(FORM_E, "Form E", FORM_1, [FORM_C], { x: 1100, y: 362 }),
+    node(FORM_F, "Form F", FORM_1, [FORM_D, FORM_E], { x: 1437, y: 264 }),
   ],
   edges: [
     { source: FORM_A, target: FORM_B },

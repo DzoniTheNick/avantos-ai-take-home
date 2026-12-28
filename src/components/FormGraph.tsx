@@ -3,6 +3,7 @@ import { Background, ReactFlow } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
 import type { BlueprintGraph } from "../api/types";
 import { FormNode } from "./FormNode";
+import { GraphToolbar } from "./GraphToolbar";
 import { toFlowEdges, toFlowNodes } from "./flowElements";
 
 // Defined once, outside the component: React Flow expects stable objects.
@@ -47,6 +48,7 @@ export function FormGraph({ graph, selectedNodeId, onSelect }: FormGraphProps) {
         elementsSelectable={false}
       >
         <Background />
+        <GraphToolbar nodes={nodes} />
       </ReactFlow>
     </section>
   );
