@@ -52,15 +52,18 @@ client works against a real backend.
 
 ### Scripts
 
-| Command               | Description                               |
-| --------------------- | ----------------------------------------- |
-| `npm run dev`         | Start the dev server (Vite under nodemon) |
-| `npm run mock-server` | Start the mock API without Docker         |
-| `npm run build`       | Type-check and build for production       |
-| `npm run preview`     | Preview the production build              |
-| `npm run typecheck`   | Type-check only                           |
-| `npm test`            | Run tests in watch mode                   |
-| `npm run test:run`    | Run tests once (CI)                       |
+| Command                | Description                                |
+| ---------------------- | ------------------------------------------ |
+| `npm run dev`          | Start the dev server (Vite under nodemon)  |
+| `npm run mock-server`  | Start the mock API without Docker          |
+| `npm run build`        | Type-check and build for production        |
+| `npm run preview`      | Preview the production build               |
+| `npm run typecheck`    | Type-check only                            |
+| `npm run lint`         | Lint with ESLint; warnings count as errors |
+| `npm run format`       | Format every file with Prettier            |
+| `npm run format:check` | Report files Prettier would change         |
+| `npm test`             | Run tests in watch mode                    |
+| `npm run test:run`     | Run tests once (CI)                        |
 
 ---
 
