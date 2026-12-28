@@ -45,7 +45,9 @@ export default function App() {
 
   const editingField =
     selectedForm && editingFieldId
-      ? getConfigurableFields(selectedForm).find((f) => f.name === editingFieldId)
+      ? getConfigurableFields(selectedForm).find(
+          (f) => f.name === editingFieldId,
+        )
       : undefined;
 
   const modalContext: PrefillProviderContext | undefined =

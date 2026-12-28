@@ -20,25 +20,39 @@ describe("App", () => {
   it("shows the blueprint as a graph once it has loaded", async () => {
     render(<App />);
 
-    expect(await screen.findByRole("heading", { name: sampleGraph.name })).toBeInTheDocument();
-    expect(await screen.findByRole("button", { name: "Form A" })).toBeInTheDocument();
+    expect(
+      await screen.findByRole("heading", { name: sampleGraph.name }),
+    ).toBeInTheDocument();
+    expect(
+      await screen.findByRole("button", { name: "Form A" }),
+    ).toBeInTheDocument();
   });
 
   it("has no form open until one is selected", async () => {
     render(<App />);
     await screen.findByRole("button", { name: "Form A" });
 
-    expect(screen.queryByRole("region", { name: /^Prefill for/ })).not.toBeInTheDocument();
-    expect(screen.queryByRole("button", { pressed: true })).not.toBeInTheDocument();
-    expect(screen.getByText("Select a form to configure its prefill.")).toBeInTheDocument();
+    expect(
+      screen.queryByRole("region", { name: /^Prefill for/ }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { pressed: true }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.getByText("Select a form to configure its prefill."),
+    ).toBeInTheDocument();
   });
 
   it("opens a form's prefill editor when its node is clicked", async () => {
     render(<App />);
 
-    await userEvent.click(await screen.findByRole("button", { name: "Form D" }));
+    await userEvent.click(
+      await screen.findByRole("button", { name: "Form D" }),
+    );
 
-    expect(screen.getByRole("region", { name: "Prefill for Form D" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("region", { name: "Prefill for Form D" }),
+    ).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Form D" })).toHaveAttribute(
       "aria-pressed",
       "true",
@@ -51,33 +65,49 @@ describe("App", () => {
 
     await userEvent.hover(screen.getByRole("img", { name: "Go to a form" }));
     await userEvent.click(
-      within(screen.getByRole("list", { name: "Forms" })).getByRole("button", { name: "Form D" }),
+      within(screen.getByRole("list", { name: "Forms" })).getByRole("button", {
+        name: "Form D",
+      }),
     );
 
-    expect(screen.getByRole("region", { name: "Prefill for Form D" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("region", { name: "Prefill for Form D" }),
+    ).toBeInTheDocument();
   });
 
   it("closes the open form from the editor's close button", async () => {
     render(<App />);
-    await userEvent.click(await screen.findByRole("button", { name: "Form D" }));
+    await userEvent.click(
+      await screen.findByRole("button", { name: "Form D" }),
+    );
 
     await userEvent.click(screen.getByRole("button", { name: "Close Form D" }));
 
-    expect(screen.queryByRole("region", { name: "Prefill for Form D" })).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("region", { name: "Prefill for Form D" }),
+    ).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Form D" })).toHaveAttribute(
       "aria-pressed",
       "false",
     );
-    expect(screen.getByText("Select a form to configure its prefill.")).toBeInTheDocument();
+    expect(
+      screen.getByText("Select a form to configure its prefill."),
+    ).toBeInTheDocument();
   });
 
   it("closes the open form when the whole graph is shown", async () => {
     render(<App />);
-    await userEvent.click(await screen.findByRole("button", { name: "Form D" }));
+    await userEvent.click(
+      await screen.findByRole("button", { name: "Form D" }),
+    );
 
-    await userEvent.click(screen.getByRole("button", { name: "Show the whole graph" }));
+    await userEvent.click(
+      screen.getByRole("button", { name: "Show the whole graph" }),
+    );
 
-    expect(screen.queryByRole("region", { name: "Prefill for Form D" })).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("region", { name: "Prefill for Form D" }),
+    ).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Form D" })).toHaveAttribute(
       "aria-pressed",
       "false",
@@ -86,7 +116,9 @@ describe("App", () => {
 
   it("keeps a form's mappings while it is closed", async () => {
     render(<App />);
-    await userEvent.click(await screen.findByRole("button", { name: "Form D" }));
+    await userEvent.click(
+      await screen.findByRole("button", { name: "Form D" }),
+    );
     await userEvent.click(screen.getByRole("button", { name: /^Email/ }));
     await pickFromPicker("Form A", "email");
 

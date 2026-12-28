@@ -10,7 +10,9 @@ export interface ConfigurableField {
 const NON_DATA_TYPES = new Set(["button"]);
 
 /** The fields of a form that can be prefilled (or used as a prefill source). */
-export function getConfigurableFields(form: FormDefinition): ConfigurableField[] {
+export function getConfigurableFields(
+  form: FormDefinition,
+): ConfigurableField[] {
   const properties = form.field_schema?.properties ?? {};
   return Object.entries(properties)
     .filter(([, schema]) => !NON_DATA_TYPES.has(schema.avantos_type))

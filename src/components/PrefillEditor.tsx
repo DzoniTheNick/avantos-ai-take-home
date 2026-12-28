@@ -24,7 +24,10 @@ export function PrefillEditor({
   const fields = getConfigurableFields(form);
 
   return (
-    <section className="prefill-editor" aria-label={`Prefill for ${node.data.name}`}>
+    <section
+      className="prefill-editor"
+      aria-label={`Prefill for ${node.data.name}`}
+    >
       <header className="prefill-editor__header">
         <div>
           <h2 className="prefill-editor__title">{node.data.name}</h2>

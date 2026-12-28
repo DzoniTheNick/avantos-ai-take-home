@@ -35,7 +35,9 @@ export function PrefillOptionGroup({
         onClick={onToggle}
       >
         <svg
-          className={"modal__chevron" + (expanded ? " modal__chevron--open" : "")}
+          className={
+            "modal__chevron" + (expanded ? " modal__chevron--open" : "")
+          }
           viewBox="0 0 24 24"
           width="16"
           height="16"

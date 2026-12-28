@@ -47,8 +47,12 @@ describe("graph traversal", () => {
   });
 
   it("returns no transitive dependencies when every upstream form is direct", () => {
-    expect(getTransitiveDependencyIds(sampleGraph, NODE_IDS.FORM_B)).toEqual([]);
-    expect(getTransitiveDependencyIds(sampleGraph, NODE_IDS.FORM_A)).toEqual([]);
+    expect(getTransitiveDependencyIds(sampleGraph, NODE_IDS.FORM_B)).toEqual(
+      [],
+    );
+    expect(getTransitiveDependencyIds(sampleGraph, NODE_IDS.FORM_A)).toEqual(
+      [],
+    );
   });
 
   it("counts a form that is both direct and reachable through another form as direct", () => {
@@ -59,7 +63,10 @@ describe("graph traversal", () => {
         node.id === NODE_IDS.FORM_D
           ? {
               ...node,
-              data: { ...node.data, prerequisites: [NODE_IDS.FORM_B, NODE_IDS.FORM_A] },
+              data: {
+                ...node.data,
+                prerequisites: [NODE_IDS.FORM_B, NODE_IDS.FORM_A],
+              },
             }
           : node,
       ),

@@ -160,9 +160,9 @@ All active providers live in one array:
 ```ts
 // src/prefill/providers/index.ts
 export const prefillProviders: PrefillProvider[] = [
-  directFormFieldsProvider,     // fields of direct dependencies
+  directFormFieldsProvider, // fields of direct dependencies
   transitiveFormFieldsProvider, // fields of transitive dependencies
-  globalDataProvider,           // global properties
+  globalDataProvider, // global properties
 ];
 ```
 

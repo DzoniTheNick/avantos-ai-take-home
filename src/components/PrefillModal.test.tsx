@@ -70,8 +70,12 @@ describe("PrefillModal", () => {
   it("shows whether an upstream form is a direct or a transitive dependency", () => {
     renderPicker();
 
-    expect(screen.getByRole("button", { name: "Form B direct" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Form A transitive" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Form B direct" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Form A transitive" }),
+    ).toBeInTheDocument();
   });
 
   it("emits a composed PrefillSource when an option is chosen", async () => {
@@ -101,9 +105,15 @@ describe("PrefillModal", () => {
     it("starts with every group closed", () => {
       renderPicker();
 
-      expect(screen.getAllByRole("button", { expanded: false })).toHaveLength(4);
-      expect(screen.queryByRole("button", { expanded: true })).not.toBeInTheDocument();
-      expect(screen.queryByRole("button", { name: "email" })).not.toBeInTheDocument();
+      expect(screen.getAllByRole("button", { expanded: false })).toHaveLength(
+        4,
+      );
+      expect(
+        screen.queryByRole("button", { expanded: true }),
+      ).not.toBeInTheDocument();
+      expect(
+        screen.queryByRole("button", { name: "email" }),
+      ).not.toBeInTheDocument();
     });
 
     it("opens a group from its header and leaves the others closed", async () => {
@@ -111,7 +121,9 @@ describe("PrefillModal", () => {
 
       const formB = await openPickerGroup("Form B");
 
-      expect(within(formB).getByRole("button", { name: "email" })).toBeInTheDocument();
+      expect(
+        within(formB).getByRole("button", { name: "email" }),
+      ).toBeInTheDocument();
       expect(screen.getAllByRole("button", { expanded: true })).toHaveLength(1);
       expect(screen.getAllByRole("button", { name: "email" })).toHaveLength(1);
     });
@@ -120,9 +132,13 @@ describe("PrefillModal", () => {
       renderPicker();
       const formB = await openPickerGroup("Form B");
 
-      await userEvent.click(within(formB).getByRole("button", { expanded: true }));
+      await userEvent.click(
+        within(formB).getByRole("button", { expanded: true }),
+      );
 
-      expect(within(formB).queryByRole("button", { name: "email" })).not.toBeInTheDocument();
+      expect(
+        within(formB).queryByRole("button", { name: "email" }),
+      ).not.toBeInTheDocument();
     });
 
     it("keeps several groups open at once", async () => {
@@ -144,8 +160,12 @@ describe("PrefillModal", () => {
       // "initiator_email" is the match in Action Properties.
       expect(groupNames()).toEqual(["Form B", "Form A", "Action Properties"]);
       expect(screen.getAllByRole("button", { name: "email" })).toHaveLength(2);
-      expect(screen.getByRole("button", { name: "initiator_email" })).toBeInTheDocument();
-      expect(screen.queryByRole("button", { name: "notes" })).not.toBeInTheDocument();
+      expect(
+        screen.getByRole("button", { name: "initiator_email" }),
+      ).toBeInTheDocument();
+      expect(
+        screen.queryByRole("button", { name: "notes" }),
+      ).not.toBeInTheDocument();
     });
 
     it("lets a search result be picked straight away", async () => {
@@ -153,7 +173,9 @@ describe("PrefillModal", () => {
       renderPicker({ onSelect });
 
       await userEvent.type(search(), "initiator");
-      await userEvent.click(screen.getByRole("button", { name: "initiator_email" }));
+      await userEvent.click(
+        screen.getByRole("button", { name: "initiator_email" }),
+      );
 
       expect(onSelect).toHaveBeenCalledWith(
         expect.objectContaining({ label: "Action Properties.initiator_email" }),
@@ -166,7 +188,9 @@ describe("PrefillModal", () => {
       await userEvent.type(search(), "no such field");
 
       expect(screen.queryByRole("group")).not.toBeInTheDocument();
-      expect(screen.getByText("No matching data elements.")).toBeInTheDocument();
+      expect(
+        screen.getByText("No matching data elements."),
+      ).toBeInTheDocument();
     });
 
     it("goes back to the groups as they were once the search is cleared", async () => {
@@ -208,7 +232,9 @@ describe("PrefillModal", () => {
     });
 
     it("finds the new source's items through search", async () => {
-      renderPicker({ providers: [...prefillProviders, customerRecordProvider] });
+      renderPicker({
+        providers: [...prefillProviders, customerRecordProvider],
+      });
 
       await userEvent.type(search(), "phone");
 
@@ -218,7 +244,9 @@ describe("PrefillModal", () => {
 
     it("tells the source which form is being configured", () => {
       const getOptionGroups = vi.fn(() => []);
-      renderPicker({ providers: [{ id: "spy", label: "Spy", getOptionGroups }] });
+      renderPicker({
+        providers: [{ id: "spy", label: "Spy", getOptionGroups }],
+      });
 
       expect(getOptionGroups).toHaveBeenCalledWith(
         expect.objectContaining({

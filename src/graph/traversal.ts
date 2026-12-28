@@ -27,7 +27,9 @@ export function getAncestorIds(
   const nodesById = indexNodesById(graph);
   const visited = new Set<string>();
   const ordered: string[] = [];
-  const queue: string[] = [...(nodesById.get(nodeId)?.data.prerequisites ?? [])];
+  const queue: string[] = [
+    ...(nodesById.get(nodeId)?.data.prerequisites ?? []),
+  ];
 
   while (queue.length > 0) {
     const currentId = queue.shift() as string;

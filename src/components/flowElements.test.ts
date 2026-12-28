@@ -31,11 +31,20 @@ describe("toFlowNodes", () => {
     const byId = new Map(toFlowNodes(sampleGraph).map((n) => [n.id, n.data]));
 
     // Form A is the root: edges leave it but none arrive.
-    expect(byId.get(NODE_IDS.FORM_A)).toMatchObject({ hasIncoming: false, hasOutgoing: true });
+    expect(byId.get(NODE_IDS.FORM_A)).toMatchObject({
+      hasIncoming: false,
+      hasOutgoing: true,
+    });
     // Form D sits in the middle of the chain B -> D -> F.
-    expect(byId.get(NODE_IDS.FORM_D)).toMatchObject({ hasIncoming: true, hasOutgoing: true });
+    expect(byId.get(NODE_IDS.FORM_D)).toMatchObject({
+      hasIncoming: true,
+      hasOutgoing: true,
+    });
     // Form F is the last form: edges arrive but none leave.
-    expect(byId.get(NODE_IDS.FORM_F)).toMatchObject({ hasIncoming: true, hasOutgoing: false });
+    expect(byId.get(NODE_IDS.FORM_F)).toMatchObject({
+      hasIncoming: true,
+      hasOutgoing: false,
+    });
   });
 });
 

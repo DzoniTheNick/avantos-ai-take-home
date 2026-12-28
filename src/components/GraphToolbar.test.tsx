@@ -7,7 +7,11 @@ import { sampleGraph, NODE_IDS } from "../mocks/sampleGraph";
 // The toolbar only works inside the canvas, so it is tested through FormGraph.
 async function renderGraph({ onSelect = vi.fn(), onDeselect = vi.fn() } = {}) {
   const { container } = render(
-    <FormGraph graph={sampleGraph} onSelect={onSelect} onDeselect={onDeselect} />,
+    <FormGraph
+      graph={sampleGraph}
+      onSelect={onSelect}
+      onDeselect={onDeselect}
+    />,
   );
   // React Flow shows nodes only once it has measured them and fitted the view.
   await screen.findByRole("button", { name: "Form A" });
@@ -16,13 +20,16 @@ async function renderGraph({ onSelect = vi.fn(), onDeselect = vi.fn() } = {}) {
 
 /** The burger icon that the pointer hovers to open the menu. */
 const menuTrigger = () => screen.getByRole("img", { name: "Go to a form" });
-const fitButton = () => screen.getByRole("button", { name: "Show the whole graph" });
+const fitButton = () =>
+  screen.getByRole("button", { name: "Show the whole graph" });
 const menu = () => screen.getByRole("list", { name: "Forms" });
 const queryMenu = () => screen.queryByRole("list", { name: "Forms" });
 
 /** The canvas position and zoom, read from the transform React Flow applies. */
 function readViewport(container: HTMLElement) {
-  const transform = container.querySelector<HTMLElement>(".react-flow__viewport")!.style.transform;
+  const transform = container.querySelector<HTMLElement>(
+    ".react-flow__viewport",
+  )!.style.transform;
   const [x, y, zoom] = transform.match(/-?[\d.]+/g)!.map(Number);
   return { x, y, zoom };
 }
@@ -33,15 +40,26 @@ function nodeBoxes(container: HTMLElement) {
   const { x, y, zoom } = readViewport(container);
 
   const boxes = sampleGraph.nodes.map((node) => {
-    const element = container.querySelector<HTMLElement>(`[data-id="${node.id}"]`)!;
+    const element = container.querySelector<HTMLElement>(
+      `[data-id="${node.id}"]`,
+    )!;
     const left = node.position.x * zoom + x;
     const top = node.position.y * zoom + y;
     const width = element.offsetWidth * zoom;
     const height = element.offsetHeight * zoom;
-    return { id: node.id, left, top, right: left + width, bottom: top + height };
+    return {
+      id: node.id,
+      left,
+      top,
+      right: left + width,
+      bottom: top + height,
+    };
   });
 
-  return { boxes, canvas: { width: canvas.offsetWidth, height: canvas.offsetHeight } };
+  return {
+    boxes,
+    canvas: { width: canvas.offsetWidth, height: canvas.offsetHeight },
+  };
 }
 
 /** How far a node's centre is from the centre of the canvas, in pixels. */
@@ -58,7 +76,10 @@ function everyNodeIsInView(container: HTMLElement) {
   const { boxes, canvas } = nodeBoxes(container);
   return boxes.every(
     (box) =>
-      box.left >= 0 && box.top >= 0 && box.right <= canvas.width && box.bottom <= canvas.height,
+      box.left >= 0 &&
+      box.top >= 0 &&
+      box.right <= canvas.width &&
+      box.bottom <= canvas.height,
   );
 }
 
@@ -82,16 +103,27 @@ describe("GraphToolbar", () => {
     const names = within(menu())
       .getAllByRole("button")
       .map((item) => item.textContent);
-    expect(names).toEqual(["Form A", "Form B", "Form C", "Form D", "Form E", "Form F"]);
+    expect(names).toEqual([
+      "Form A",
+      "Form B",
+      "Form C",
+      "Form D",
+      "Form E",
+      "Form F",
+    ]);
   });
 
   it("centres the canvas on the form picked from the menu", async () => {
     const container = await renderGraph();
     // Form F is the right-most form, so it starts well away from the centre.
-    expect(Math.abs(distanceFromCentre(container, NODE_IDS.FORM_F).x)).toBeGreaterThan(100);
+    expect(
+      Math.abs(distanceFromCentre(container, NODE_IDS.FORM_F).x),
+    ).toBeGreaterThan(100);
 
     await userEvent.hover(menuTrigger());
-    await userEvent.click(within(menu()).getByRole("button", { name: "Form F" }));
+    await userEvent.click(
+      within(menu()).getByRole("button", { name: "Form F" }),
+    );
 
     await waitFor(() => {
       const distance = distanceFromCentre(container, NODE_IDS.FORM_F);
@@ -105,7 +137,9 @@ describe("GraphToolbar", () => {
     await renderGraph({ onSelect });
 
     await userEvent.hover(menuTrigger());
-    await userEvent.click(within(menu()).getByRole("button", { name: "Form D" }));
+    await userEvent.click(
+      within(menu()).getByRole("button", { name: "Form D" }),
+    );
 
     expect(onSelect).toHaveBeenCalledTimes(1);
     expect(onSelect).toHaveBeenCalledWith(NODE_IDS.FORM_D);
@@ -121,7 +155,9 @@ describe("GraphToolbar", () => {
     expect(corner).toContainElement(zoomOut);
     expect(corner).not.toContainElement(fitButton());
     // They are stacked in document order, so + must come before -.
-    expect(zoomIn.compareDocumentPosition(zoomOut)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    expect(zoomIn.compareDocumentPosition(zoomOut)).toBe(
+      Node.DOCUMENT_POSITION_FOLLOWING,
+    );
   });
 
   it("zooms in and back out with the + and - buttons", async () => {
@@ -129,17 +165,23 @@ describe("GraphToolbar", () => {
     const initialZoom = readViewport(container).zoom;
 
     await userEvent.click(screen.getByRole("button", { name: "Zoom in" }));
-    await waitFor(() => expect(readViewport(container).zoom).toBeGreaterThan(initialZoom));
+    await waitFor(() =>
+      expect(readViewport(container).zoom).toBeGreaterThan(initialZoom),
+    );
     const zoomedIn = readViewport(container).zoom;
 
     await userEvent.click(screen.getByRole("button", { name: "Zoom out" }));
-    await waitFor(() => expect(readViewport(container).zoom).toBeLessThan(zoomedIn));
+    await waitFor(() =>
+      expect(readViewport(container).zoom).toBeLessThan(zoomedIn),
+    );
   });
 
   it("brings every form back into view with the fit button", async () => {
     const container = await renderGraph();
     await userEvent.hover(menuTrigger());
-    await userEvent.click(within(menu()).getByRole("button", { name: "Form F" }));
+    await userEvent.click(
+      within(menu()).getByRole("button", { name: "Form F" }),
+    );
     // With Form F in the centre, the forms on the left are pushed out of view.
     await waitFor(() => expect(everyNodeIsInView(container)).toBe(false));
 

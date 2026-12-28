@@ -1,0 +1,6 @@
+dist
+coverage
+package-lock.json
+
+# Copied unmodified from the challenge's mock server repo; keep it byte-for-byte.
+mock-server

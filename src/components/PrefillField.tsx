@@ -12,7 +12,12 @@ interface PrefillFieldProps {
  * One row in the prefill editor. Shows the chosen source with a clear (X)
  * button when configured, or an empty, clickable row when not.
  */
-export function PrefillField({ field, source, onOpen, onClear }: PrefillFieldProps) {
+export function PrefillField({
+  field,
+  source,
+  onOpen,
+  onClear,
+}: PrefillFieldProps) {
   const configured = Boolean(source);
 
   return (
@@ -22,7 +27,9 @@ export function PrefillField({ field, source, onOpen, onClear }: PrefillFieldPro
         {configured ? (
           <span className="prefill-field__value">{source?.label}</span>
         ) : (
-          <span className="prefill-field__placeholder">No prefill configured</span>
+          <span className="prefill-field__placeholder">
+            No prefill configured
+          </span>
         )}
       </button>
 

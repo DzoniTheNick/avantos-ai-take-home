@@ -9,8 +9,11 @@ import { pickFromPicker } from "./test/prefillPicker";
 // needed to add a source. Everything else in the app is left as it is.
 vi.mock("./prefill/providers", async (importOriginal) => {
   const original = await importOriginal<typeof import("./prefill/providers")>();
-  const { customerRecordProvider } = await import("./mocks/customerRecordProvider");
-  return { prefillProviders: [...original.prefillProviders, customerRecordProvider] };
+  const { customerRecordProvider } =
+    await import("./mocks/customerRecordProvider");
+  return {
+    prefillProviders: [...original.prefillProviders, customerRecordProvider],
+  };
 });
 
 describe("App with a newly registered data source", () => {
@@ -27,14 +30,18 @@ describe("App with a newly registered data source", () => {
 
   async function openEmailPickerForFormD() {
     render(<App />);
-    await userEvent.click(await screen.findByRole("button", { name: "Form D" }));
+    await userEvent.click(
+      await screen.findByRole("button", { name: "Form D" }),
+    );
     await userEvent.click(screen.getByRole("button", { name: /^Email/ }));
   }
 
   it("offers the new source in the picker, after the built-in ones", async () => {
     await openEmailPickerForFormD();
 
-    const groups = screen.getAllByRole("group").map((group) => group.getAttribute("aria-label"));
+    const groups = screen
+      .getAllByRole("group")
+      .map((group) => group.getAttribute("aria-label"));
     expect(groups).toEqual([
       "Form B",
       "Form A",
@@ -50,14 +57,18 @@ describe("App with a newly registered data source", () => {
     await pickFromPicker("Customer Record", "phone");
 
     const editor = screen.getByRole("region", { name: "Prefill for Form D" });
-    expect(within(editor).getByText("Customer Record.phone")).toBeInTheDocument();
+    expect(
+      within(editor).getByText("Customer Record.phone"),
+    ).toBeInTheDocument();
   });
 
   it("clears a mapping to the new source like any other", async () => {
     await openEmailPickerForFormD();
     await pickFromPicker("Customer Record", "phone");
 
-    await userEvent.click(screen.getByRole("button", { name: "Clear prefill for Email" }));
+    await userEvent.click(
+      screen.getByRole("button", { name: "Clear prefill for Email" }),
+    );
 
     expect(screen.queryByText("Customer Record.phone")).not.toBeInTheDocument();
   });

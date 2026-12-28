@@ -23,7 +23,14 @@ export function FormNode({ data, selected }: NodeProps<FormFlowNode>) {
         aria-pressed={selected}
       >
         <span className="form-node__icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.8">
+          <svg
+            viewBox="0 0 24 24"
+            width="26"
+            height="26"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+          >
             <rect x="3.5" y="5" width="17" height="14" rx="1.5" />
             <path d="M3.5 10h17M3.5 14.5h17M9 10v9" />
           </svg>

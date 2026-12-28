@@ -39,7 +39,9 @@ describe("directFormFieldsProvider", () => {
   });
 
   it("offers nothing for a form with no dependencies", () => {
-    expect(formsOfferedFor(directFormFieldsProvider, NODE_IDS.FORM_A)).toEqual([]);
+    expect(formsOfferedFor(directFormFieldsProvider, NODE_IDS.FORM_A)).toEqual(
+      [],
+    );
   });
 
   it("badges its groups as direct", () => {
@@ -60,18 +62,18 @@ describe("directFormFieldsProvider", () => {
 
 describe("transitiveFormFieldsProvider", () => {
   it("offers only the forms the target reaches through other forms", () => {
-    expect(formsOfferedFor(transitiveFormFieldsProvider, NODE_IDS.FORM_D)).toEqual([
-      "Form A",
-    ]);
-    expect(formsOfferedFor(transitiveFormFieldsProvider, NODE_IDS.FORM_F)).toEqual([
-      "Form B",
-      "Form C",
-      "Form A",
-    ]);
+    expect(
+      formsOfferedFor(transitiveFormFieldsProvider, NODE_IDS.FORM_D),
+    ).toEqual(["Form A"]);
+    expect(
+      formsOfferedFor(transitiveFormFieldsProvider, NODE_IDS.FORM_F),
+    ).toEqual(["Form B", "Form C", "Form A"]);
   });
 
   it("offers nothing when every upstream form is a direct dependency", () => {
-    expect(formsOfferedFor(transitiveFormFieldsProvider, NODE_IDS.FORM_B)).toEqual([]);
+    expect(
+      formsOfferedFor(transitiveFormFieldsProvider, NODE_IDS.FORM_B),
+    ).toEqual([]);
   });
 
   it("badges its groups as transitive", () => {
@@ -89,7 +91,13 @@ describe("the two form-field providers together", () => {
       ...formsOfferedFor(transitiveFormFieldsProvider, NODE_IDS.FORM_F),
     ];
 
-    expect(offered.sort()).toEqual(["Form A", "Form B", "Form C", "Form D", "Form E"]);
+    expect(offered.sort()).toEqual([
+      "Form A",
+      "Form B",
+      "Form C",
+      "Form D",
+      "Form E",
+    ]);
   });
 });
 

@@ -9,7 +9,9 @@ export type BlueprintGraphState =
 
 /** Loads the blueprint graph once on mount and exposes loading/error/ready states. */
 export function useBlueprintGraph(): BlueprintGraphState {
-  const [state, setState] = useState<BlueprintGraphState>({ status: "loading" });
+  const [state, setState] = useState<BlueprintGraphState>({
+    status: "loading",
+  });
 
   useEffect(() => {
     const controller = new AbortController();

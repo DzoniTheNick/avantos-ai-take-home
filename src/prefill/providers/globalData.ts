@@ -8,7 +8,11 @@ export const GLOBAL_DATA_PROVIDER_ID = "global";
  * Per the brief these are mocked; swap this static config for a real fetch
  * without touching any consumer.
  */
-const GLOBAL_GROUPS: ReadonlyArray<{ id: string; label: string; fields: string[] }> = [
+const GLOBAL_GROUPS: ReadonlyArray<{
+  id: string;
+  label: string;
+  fields: string[];
+}> = [
   {
     id: "action_properties",
     label: "Action Properties",
