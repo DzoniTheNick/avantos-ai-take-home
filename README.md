@@ -32,6 +32,10 @@ The app calls `http://localhost:3000` by default, so no configuration is
 needed. To point it at another backend, copy `.env.example` to `.env` and
 change `VITE_API_BASE_URL`.
 
+`npm run dev` runs Vite under nodemon. Vite hot-reloads edits under `src/`;
+nodemon restarts the dev server when `vite.config.ts`, `tsconfig.json`,
+`package.json` or `.env` change.
+
 ### About the mock server
 
 `mock-server/` is an unmodified copy of `index.js`, `graph.json` and
@@ -50,7 +54,7 @@ client works against a real backend.
 
 | Command               | Description                               |
 | --------------------- | ----------------------------------------- |
-| `npm run dev`         | Start the dev server                      |
+| `npm run dev`         | Start the dev server (Vite under nodemon) |
 | `npm run mock-server` | Start the mock API without Docker         |
 | `npm run build`       | Type-check and build for production       |
 | `npm run preview`     | Preview the production build              |
