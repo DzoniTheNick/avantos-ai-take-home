@@ -72,6 +72,10 @@ export default function App() {
               fieldMap={getFieldMap(selectedNode.id)}
               onPickField={setEditingFieldId}
               onClearField={(fieldId) => clearMapping(selectedNode.id, fieldId)}
+              onClose={() => {
+                setSelectedNodeId(undefined);
+                setEditingFieldId(undefined);
+              }}
             />
           ) : (
             <p className="app__hint">Select a form to configure its prefill.</p>

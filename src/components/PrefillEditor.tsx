@@ -9,6 +9,7 @@ interface PrefillEditorProps {
   fieldMap: FieldPrefillMap;
   onPickField: (fieldId: string) => void;
   onClearField: (fieldId: string) => void;
+  onClose: () => void;
 }
 
 /** Lists a form's fields and their current prefill configuration. */
@@ -18,13 +19,26 @@ export function PrefillEditor({
   fieldMap,
   onPickField,
   onClearField,
+  onClose,
 }: PrefillEditorProps) {
   const fields = getConfigurableFields(form);
 
   return (
     <section className="prefill-editor" aria-label={`Prefill for ${node.data.name}`}>
-      <h2 className="prefill-editor__title">{node.data.name}</h2>
-      <p className="prefill-editor__subtitle">Prefill</p>
+      <header className="prefill-editor__header">
+        <div>
+          <h2 className="prefill-editor__title">{node.data.name}</h2>
+          <p className="prefill-editor__subtitle">Prefill</p>
+        </div>
+        <button
+          type="button"
+          className="prefill-editor__close"
+          aria-label={`Close ${node.data.name}`}
+          onClick={onClose}
+        >
+          ×
+        </button>
+      </header>
       <ul className="prefill-editor__fields">
         {fields.map((field) => (
           <PrefillField

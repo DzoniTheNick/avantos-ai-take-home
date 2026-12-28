@@ -70,8 +70,9 @@ The blueprint is drawn as a graph: one node per form, one edge per dependency,
 laid out at the positions the API returns. The graph is read-only; it can be
 panned and zoomed, and its nodes can be clicked or reached with the keyboard.
 
-Clicking a form opens its **prefill editor**, which lists the form's data
-fields. Each field is either:
+No form is open to begin with. Clicking a form opens its **prefill editor**,
+which lists the form's data fields; the `×` in the editor's top-right corner
+closes it again. Each field is either:
 
 - **configured** — shows the mapped source (e.g. `Form A.email`) with an `×`
   button to clear it, or
@@ -220,8 +221,11 @@ Tests cover each layer independently:
   React Flow's shape, with selection and connected sides flagged.
 - `components/FormGraph.test.tsx` — the graph renders a node per form and an
   edge per dependency, and reports selection by mouse and keyboard.
-- `App.test.tsx` — the graph appears once the blueprint loads, and clicking a
-  node opens that form's prefill editor.
+- `components/PrefillEditor.test.tsx` — the editor's close button asks the
+  parent to close it.
+- `App.test.tsx` — the graph appears once the blueprint loads with no form
+  open; clicking a node opens that form's prefill editor, and closing it keeps
+  its mappings.
 
 React Flow measures the page with browser APIs that jsdom lacks, so
 `src/test/setup.ts` provides small stand-ins for them.
