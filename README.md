@@ -135,7 +135,8 @@ src/
     PrefillField.tsx       one field row (set / empty)
     PrefillModal.tsx       source picker, aggregates all providers
     PrefillOptionGroup.tsx one collapsible group in the picker
-  App.tsx                  wires data + state + UI together
+  App.tsx                  loads the blueprint; loading and error screens
+  BlueprintWorkspace.tsx   wires state + UI together for a loaded blueprint
   mocks/                   Fixtures used by tests
     sampleGraph.ts           a trimmed copy of the mock server's graph
     customerRecordProvider.ts  a made-up data source
