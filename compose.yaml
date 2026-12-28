@@ -1,0 +1,10 @@
+# `docker compose up -d` starts the challenge's mock API on http://localhost:3000.
+# The frontend runs locally with `npm run dev` and uses that address by default.
+name: avantos-ai-journey-builder
+
+services:
+  mock-server:
+    build: ./mock-server
+    init: true
+    ports:
+      - "3000:3000"

@@ -12,22 +12,34 @@ code.
 
 ### 1. Start the mock server
 
-Clone and run the challenge server in a separate terminal:
+The challenge's mock server lives in `mock-server/` and runs in Docker:
 
 ```bash
-git clone https://github.com/mosaic-avantos/frontendchallengeserver
-cd frontendchallengeserver
-npm install
-npm start            # serves the blueprint graph on http://localhost:3000
+docker compose up -d   # mock API on http://localhost:3000
+docker compose down    # stop it
 ```
+
+Without Docker, `npm run mock-server` starts the same server with Node.
 
 ### 2. Start this app
 
 ```bash
 npm install
-cp .env.example .env  # optional — defaults already point at localhost:3000
-npm run dev           # http://localhost:5173
+npm run dev            # http://localhost:5173
 ```
+
+The app calls `http://localhost:3000` by default, so no configuration is
+needed. To point it at another backend, copy `.env.example` to `.env` and
+change `VITE_API_BASE_URL`.
+
+### About the mock server
+
+`mock-server/` is an unmodified copy of `index.js`, `graph.json` and
+`package.json` from
+[mosaic-avantos/frontendchallengeserver](https://github.com/mosaic-avantos/frontendchallengeserver)
+at commit `fdfbb9c`. It has no dependencies and needs no install. To try a
+different graph, edit `mock-server/graph.json` and rebuild the image with
+`docker compose up -d --build`.
 
 The endpoint URL is built from environment variables (see `.env.example`).
 The mock server returns the same `graph.json` regardless of the path params,
@@ -36,14 +48,15 @@ client works against a real backend.
 
 ### Scripts
 
-| Command            | Description                          |
-| ------------------ | ------------------------------------ |
-| `npm run dev`      | Start the dev server                 |
-| `npm run build`    | Type-check and build for production  |
-| `npm run preview`  | Preview the production build         |
-| `npm run typecheck`| Type-check only                      |
-| `npm test`         | Run tests in watch mode              |
-| `npm run test:run` | Run tests once (CI)                  |
+| Command               | Description                               |
+| --------------------- | ----------------------------------------- |
+| `npm run dev`         | Start the dev server                      |
+| `npm run mock-server` | Start the mock API without Docker         |
+| `npm run build`       | Type-check and build for production       |
+| `npm run preview`     | Preview the production build              |
+| `npm run typecheck`   | Type-check only                           |
+| `npm test`            | Run tests in watch mode                   |
+| `npm run test:run`    | Run tests once (CI)                       |
 
 ---
 

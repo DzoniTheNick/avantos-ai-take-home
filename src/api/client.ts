@@ -22,7 +22,7 @@ export async function fetchActionBlueprintGraph(
   } catch (cause) {
     throw new Error(
       `Could not reach the mock server at ${url}. ` +
-        "Is it running? (clone frontendchallengeserver and run `npm start`)",
+        "Is it running? (`docker compose up -d` or `npm run mock-server`)",
       { cause },
     );
   }
