@@ -127,7 +127,9 @@ src/
     PrefillField.tsx       one field row (set / empty)
     PrefillModal.tsx       source picker, aggregates all providers
   App.tsx                  wires data + state + UI together
-  mocks/sampleGraph.ts     fixture used by tests
+  mocks/                   Fixtures used by tests
+    sampleGraph.ts           a trimmed copy of the mock server's graph
+    customerRecordProvider.ts  a made-up data source
 ```
 
 ### Key design decision: pluggable data sources
@@ -210,6 +212,9 @@ Suppose you want to add a "Tenant settings" source.
 No components, hooks, or types need to change. The new source shows up in the
 modal, is selectable, and its selection is stored and rendered like any other.
 
+`src/App.newSource.test.tsx` checks this: it registers a made-up source and
+maps a field to it, with no other code involved.
+
 ---
 
 ## Testing
@@ -230,7 +235,11 @@ Tests cover each layer independently:
 - `prefill/usePrefillMappings.test.ts` — set/clear semantics and node isolation.
 - `components/PrefillModal.test.tsx` — the modal renders options from all
   providers, shows only the sources it is given, and emits a correctly
-  composed `PrefillSource` on selection.
+  composed `PrefillSource` on selection. It does the same for a made-up source
+  it has never seen.
+- `App.newSource.test.tsx` — with a made-up source added to the provider list
+  and nothing else changed, the source appears in the picker and can be mapped
+  to a field and cleared.
 - `components/flowElements.test.ts` — blueprint nodes and edges are mapped to
   React Flow's shape, with selection and connected sides flagged.
 - `components/FormGraph.test.tsx` — the graph renders a node per form and an
