@@ -73,7 +73,8 @@ panned and zoomed, and its nodes can be clicked or reached with the keyboard.
 A row of controls sits in the graph's top-left corner. Hovering the burger
 icon lists every form; picking one centres the graph on it at the current
 zoom and opens its prefill editor. The `+` and `-` buttons zoom in and out,
-and the last button fits the whole graph back into view.
+and the last button returns to the overview: it fits the whole graph back into
+view and closes the open form.
 
 No form is open to begin with. Clicking a form opens its **prefill editor**,
 which lists the form's data fields; the `×` in the editor's top-right corner
@@ -229,7 +230,8 @@ Tests cover each layer independently:
   edge per dependency, and reports selection by mouse and keyboard.
 - `components/GraphToolbar.test.tsx` — the form menu opens on hover, and
   picking a form selects it and centres the graph on it; the zoom buttons
-  zoom, and the fit button brings every form back into view.
+  zoom, and the fit button brings every form back into view and clears the
+  selection.
 - `components/PrefillEditor.test.tsx` — the editor's close button asks the
   parent to close it.
 - `App.test.tsx` — the graph appears once the blueprint loads with no form

@@ -8,7 +8,7 @@ import { sampleGraph, NODE_IDS } from "../mocks/sampleGraph";
 // with the asynchronous `findBy*` queries.
 describe("FormGraph", () => {
   it("renders a node for every form in the blueprint", async () => {
-    render(<FormGraph graph={sampleGraph} onSelect={vi.fn()} />);
+    render(<FormGraph graph={sampleGraph} onSelect={vi.fn()} onDeselect={vi.fn()} />);
 
     for (const name of ["Form A", "Form B", "Form C", "Form D", "Form E", "Form F"]) {
       expect(await screen.findByRole("button", { name })).toBeInTheDocument();
@@ -16,14 +16,14 @@ describe("FormGraph", () => {
   });
 
   it("draws one edge per dependency", async () => {
-    render(<FormGraph graph={sampleGraph} onSelect={vi.fn()} />);
+    render(<FormGraph graph={sampleGraph} onSelect={vi.fn()} onDeselect={vi.fn()} />);
 
     const edges = await screen.findAllByTestId(/^rf__edge-/);
     expect(edges).toHaveLength(sampleGraph.edges.length);
   });
 
   it("shows no library attribution link", async () => {
-    render(<FormGraph graph={sampleGraph} onSelect={vi.fn()} />);
+    render(<FormGraph graph={sampleGraph} onSelect={vi.fn()} onDeselect={vi.fn()} />);
     await screen.findByRole("button", { name: "Form A" });
 
     expect(screen.queryByRole("link")).not.toBeInTheDocument();
@@ -31,7 +31,7 @@ describe("FormGraph", () => {
 
   it("reports the clicked form's node id", async () => {
     const onSelect = vi.fn();
-    render(<FormGraph graph={sampleGraph} onSelect={onSelect} />);
+    render(<FormGraph graph={sampleGraph} onSelect={onSelect} onDeselect={vi.fn()} />);
 
     await userEvent.click(await screen.findByRole("button", { name: "Form D" }));
 
@@ -41,7 +41,7 @@ describe("FormGraph", () => {
 
   it("can be operated from the keyboard", async () => {
     const onSelect = vi.fn();
-    render(<FormGraph graph={sampleGraph} onSelect={onSelect} />);
+    render(<FormGraph graph={sampleGraph} onSelect={onSelect} onDeselect={vi.fn()} />);
 
     (await screen.findByRole("button", { name: "Form B" })).focus();
     await userEvent.keyboard("{Enter}");
@@ -55,6 +55,7 @@ describe("FormGraph", () => {
         graph={sampleGraph}
         selectedNodeId={NODE_IDS.FORM_D}
         onSelect={vi.fn()}
+        onDeselect={vi.fn()}
       />,
     );
 

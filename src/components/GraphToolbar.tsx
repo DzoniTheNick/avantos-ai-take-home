@@ -8,17 +8,22 @@ const MOVE_DURATION_MS = 300;
 interface GraphToolbarProps {
   nodes: FormFlowNode[];
   onSelect: (nodeId: string) => void;
+  onDeselect: () => void;
 }
 
 /**
  * Navigation aids that float over the graph: a menu listing every form, which
  * selects the one picked and centres the canvas on it, zoom buttons, and a
- * button that fits the whole graph back into view. Must be rendered inside
- * `<ReactFlow>`.
+ * button that returns to the overview: it fits the whole graph back into view
+ * and clears the selection. Must be rendered inside `<ReactFlow>`.
  *
  * The menu is mouse-only: it is open while the pointer is over it.
  */
-export function GraphToolbar({ nodes, onSelect }: GraphToolbarProps) {
+export function GraphToolbar({
+  nodes,
+  onSelect,
+  onDeselect,
+}: GraphToolbarProps) {
   const { fitView, getInternalNode, getZoom, setCenter, zoomIn, zoomOut } =
     useReactFlow();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -105,7 +110,10 @@ export function GraphToolbar({ nodes, onSelect }: GraphToolbarProps) {
         className="graph-toolbar__button"
         aria-label="Show the whole graph"
         title="Show the whole graph"
-        onClick={() => void fitView({ duration: MOVE_DURATION_MS })}
+        onClick={() => {
+          void fitView({ duration: MOVE_DURATION_MS });
+          onDeselect();
+        }}
       >
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />

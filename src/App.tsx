@@ -16,6 +16,11 @@ export default function App() {
   const [selectedNodeId, setSelectedNodeId] = useState<string>();
   const [editingFieldId, setEditingFieldId] = useState<string>();
 
+  function closeForm() {
+    setSelectedNodeId(undefined);
+    setEditingFieldId(undefined);
+  }
+
   const graph = state.status === "ready" ? state.graph : undefined;
   const getFormForNode = useMemo(
     () => (graph ? createFormResolver(graph) : undefined),
@@ -62,6 +67,7 @@ export default function App() {
             setSelectedNodeId(id);
             setEditingFieldId(undefined);
           }}
+          onDeselect={closeForm}
         />
 
         <div className="app__detail">
@@ -72,10 +78,7 @@ export default function App() {
               fieldMap={getFieldMap(selectedNode.id)}
               onPickField={setEditingFieldId}
               onClearField={(fieldId) => clearMapping(selectedNode.id, fieldId)}
-              onClose={() => {
-                setSelectedNodeId(undefined);
-                setEditingFieldId(undefined);
-              }}
+              onClose={closeForm}
             />
           ) : (
             <p className="app__hint">Select a form to configure its prefill.</p>

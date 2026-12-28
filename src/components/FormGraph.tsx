@@ -17,6 +17,8 @@ interface FormGraphProps {
   graph: BlueprintGraph;
   selectedNodeId?: string;
   onSelect: (nodeId: string) => void;
+  /** Called when the graph asks for the current selection to be cleared. */
+  onDeselect: () => void;
 }
 
 /**
@@ -24,7 +26,12 @@ interface FormGraphProps {
  * and the canvas panned and zoomed, but nothing can be moved or connected.
  * Selection is owned by the parent, so React Flow's own selection is off.
  */
-export function FormGraph({ graph, selectedNodeId, onSelect }: FormGraphProps) {
+export function FormGraph({
+  graph,
+  selectedNodeId,
+  onSelect,
+  onDeselect,
+}: FormGraphProps) {
   const nodes = useMemo(
     () => toFlowNodes(graph, selectedNodeId),
     [graph, selectedNodeId],
@@ -48,7 +55,7 @@ export function FormGraph({ graph, selectedNodeId, onSelect }: FormGraphProps) {
         elementsSelectable={false}
       >
         <Background />
-        <GraphToolbar nodes={nodes} onSelect={onSelect} />
+        <GraphToolbar nodes={nodes} onSelect={onSelect} onDeselect={onDeselect} />
       </ReactFlow>
     </section>
   );

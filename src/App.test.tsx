@@ -70,6 +70,19 @@ describe("App", () => {
     expect(screen.getByText("Select a form to configure its prefill.")).toBeInTheDocument();
   });
 
+  it("closes the open form when the whole graph is shown", async () => {
+    render(<App />);
+    await userEvent.click(await screen.findByRole("button", { name: "Form D" }));
+
+    await userEvent.click(screen.getByRole("button", { name: "Show the whole graph" }));
+
+    expect(screen.queryByRole("region", { name: "Prefill for Form D" })).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Form D" })).toHaveAttribute(
+      "aria-pressed",
+      "false",
+    );
+  });
+
   it("keeps a form's mappings while it is closed", async () => {
     render(<App />);
     await userEvent.click(await screen.findByRole("button", { name: "Form D" }));

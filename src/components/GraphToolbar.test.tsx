@@ -5,8 +5,10 @@ import { FormGraph } from "./FormGraph";
 import { sampleGraph, NODE_IDS } from "../mocks/sampleGraph";
 
 // The toolbar only works inside the canvas, so it is tested through FormGraph.
-async function renderGraph(onSelect = vi.fn()) {
-  const { container } = render(<FormGraph graph={sampleGraph} onSelect={onSelect} />);
+async function renderGraph({ onSelect = vi.fn(), onDeselect = vi.fn() } = {}) {
+  const { container } = render(
+    <FormGraph graph={sampleGraph} onSelect={onSelect} onDeselect={onDeselect} />,
+  );
   // React Flow shows nodes only once it has measured them and fitted the view.
   await screen.findByRole("button", { name: "Form A" });
   return container;
@@ -100,7 +102,7 @@ describe("GraphToolbar", () => {
 
   it("selects the form picked from the menu", async () => {
     const onSelect = vi.fn();
-    await renderGraph(onSelect);
+    await renderGraph({ onSelect });
 
     await userEvent.hover(menuTrigger());
     await userEvent.click(within(menu()).getByRole("button", { name: "Form D" }));
@@ -131,5 +133,14 @@ describe("GraphToolbar", () => {
     await userEvent.click(fitButton());
 
     await waitFor(() => expect(everyNodeIsInView(container)).toBe(true));
+  });
+
+  it("clears the selection when the fit button is clicked", async () => {
+    const onDeselect = vi.fn();
+    await renderGraph({ onDeselect });
+
+    await userEvent.click(fitButton());
+
+    expect(onDeselect).toHaveBeenCalledTimes(1);
   });
 });
