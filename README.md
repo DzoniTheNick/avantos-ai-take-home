@@ -279,6 +279,9 @@ It also runs automatically before every commit, so a commit that fails any of
 them is refused. The git hook that does this lives in `.husky/pre-commit` and
 is set up by `npm install`.
 
+On GitHub, `.github/workflows/ci.yml` runs the same command on every push,
+followed by a production build.
+
 ---
 
 ## Notes & trade-offs
