@@ -4,7 +4,7 @@ import { createFormResolver } from "./graph/formLookup";
 import { prefillProviders } from "./prefill/providers";
 import { usePrefillMappings } from "./prefill/usePrefillMappings";
 import type { PrefillProviderContext } from "./prefill/types";
-import { FormList } from "./components/FormList";
+import { FormGraph } from "./components/FormGraph";
 import { PrefillEditor } from "./components/PrefillEditor";
 import { PrefillModal } from "./components/PrefillModal";
 import { getConfigurableFields } from "./prefill/fieldUtils";
@@ -55,8 +55,8 @@ export default function App() {
       </header>
 
       <div className="app__body">
-        <FormList
-          nodes={graph!.nodes}
+        <FormGraph
+          graph={graph!}
           selectedNodeId={selectedNodeId}
           onSelect={(id) => {
             setSelectedNodeId(id);

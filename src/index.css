@@ -13,19 +13,24 @@
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); }
 
-.app { max-width: 920px; margin: 0 auto; padding: 24px; }
+.app { max-width: 1200px; margin: 0 auto; padding: 24px; }
 .app--message { padding-top: 80px; text-align: center; color: var(--muted); }
 .app__header h1 { font-size: 20px; margin: 0 0 16px; }
-.app__body { display: grid; grid-template-columns: 220px 1fr; gap: 20px; align-items: start; }
+.app__body { display: flex; flex-direction: column; gap: 20px; }
 .app__hint, .app__detail { color: var(--muted); }
 
-.form-list__title, .prefill-editor__title { font-size: 14px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin: 0 0 8px; }
-.form-list__items { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
-.form-list__item { width: 100%; text-align: left; padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); cursor: pointer; font-size: 14px; }
-.form-list__item--active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.form-graph { height: 340px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+.form-graph .react-flow__handle { width: 9px; height: 9px; background: var(--surface); border: 2px solid #8b909a; }
+.form-node { display: flex; align-items: center; gap: 14px; width: 240px; padding: 10px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.form-node:hover { border-color: var(--accent); }
+.form-node--selected { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.form-node__icon { display: grid; place-items: center; flex: none; width: 50px; height: 50px; border-radius: 10px; background: #6f7ff7; color: #fff; }
+.form-node__text { display: flex; flex-direction: column; line-height: 1.25; }
+.form-node__kind { font-size: 13px; color: var(--muted); }
+.form-node__name { font-size: 18px; }
 
-.prefill-editor { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
-.prefill-editor__title { color: var(--text); text-transform: none; letter-spacing: 0; font-size: 16px; margin-bottom: 2px; }
+.prefill-editor { max-width: 720px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+.prefill-editor__title { color: var(--text); font-size: 16px; margin: 0 0 2px; }
 .prefill-editor__subtitle { margin: 0 0 12px; color: var(--muted); font-size: 13px; }
 .prefill-editor__fields { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 

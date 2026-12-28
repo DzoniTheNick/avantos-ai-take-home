@@ -1,8 +1,8 @@
 # Journey Builder — Prefill Configuration
 
 A small React + TypeScript app for the Avantos take-home. It fetches a form DAG
-from the `action-blueprint-graph-get` endpoint, lists the forms, and lets you
-view and edit the **prefill mapping** for each form's fields. Prefill sources
+from the `action-blueprint-graph-get` endpoint, draws it as a node graph, and
+lets you view and edit the **prefill mapping** for each form's fields. Prefill sources
 are pluggable: you can add, remove, or reorder them without touching consumer
 code.
 
@@ -66,6 +66,10 @@ client works against a real backend.
 
 ## How it works
 
+The blueprint is drawn as a graph: one node per form, one edge per dependency,
+laid out at the positions the API returns. The graph is read-only; it can be
+panned and zoomed, and its nodes can be clicked or reached with the keyboard.
+
 Clicking a form opens its **prefill editor**, which lists the form's data
 fields. Each field is either:
 
@@ -107,7 +111,9 @@ src/
       globalData.ts          source #3 (global properties)
       index.ts               THE REGISTRY — the single extension point
   components/              Presentational React components
-    FormList.tsx           list of forms
+    FormGraph.tsx          the blueprint as a node graph (React Flow)
+    FormNode.tsx           one form node on the graph
+    flowElements.ts        blueprint nodes/edges -> React Flow nodes/edges
     PrefillEditor.tsx      a form's fields + their mappings
     PrefillField.tsx       one field row (set / empty)
     PrefillModal.tsx       source picker, aggregates all providers
@@ -210,6 +216,15 @@ Tests cover each layer independently:
 - `prefill/usePrefillMappings.test.ts` — set/clear semantics and node isolation.
 - `components/PrefillModal.test.tsx` — the modal renders options from all
   providers and emits a correctly composed `PrefillSource` on selection.
+- `components/flowElements.test.ts` — blueprint nodes and edges are mapped to
+  React Flow's shape, with selection and connected sides flagged.
+- `components/FormGraph.test.tsx` — the graph renders a node per form and an
+  edge per dependency, and reports selection by mouse and keyboard.
+- `App.test.tsx` — the graph appears once the blueprint loads, and clicking a
+  node opens that form's prefill editor.
+
+React Flow measures the page with browser APIs that jsdom lacks, so
+`src/test/setup.ts` provides small stand-ins for them.
 
 ---
 
@@ -219,6 +234,9 @@ Tests cover each layer independently:
   would not change if backed by a persisted store or server.
 - **`button` fields are excluded** from configurable fields (they are actions,
   not data). The filter lives in one place (`fieldUtils.ts`).
+- **The graph uses [React Flow](https://reactflow.dev)** (`@xyflow/react`).
+  The API already returns nodes with positions and edges with `source` /
+  `target`, which is React Flow's own shape, so the mapping is a few lines.
 - **Styling is minimal and hand-written** — the brief states the UI "doesn't
   need to be pretty," and the emphasis is on readable, ownable code rather than
   a design system.
