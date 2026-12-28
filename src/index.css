@@ -32,7 +32,7 @@ body { margin: 0; background: var(--bg); }
 .graph-menu__item { width: 100%; padding: 6px 10px; border: none; border-radius: 6px; background: none; color: var(--text); font: inherit; font-size: 14px; text-align: left; cursor: pointer; }
 .graph-menu__item:hover, .graph-menu__item:focus-visible { background: var(--accent-soft); color: var(--accent); }
 .graph-zoom { display: flex; flex-direction: column; gap: 6px; }
-.graph-zoom__button { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 2px solid var(--muted); border-radius: 8px; background: transparent; color: var(--text); cursor: pointer; }
+.graph-zoom__button { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 2px solid var(--muted); border-radius: 8px; background: var(--surface); color: var(--text); cursor: pointer; }
 .graph-zoom__button:hover { border-color: var(--accent); color: var(--accent); }
 .form-node { display: flex; align-items: center; gap: 14px; width: 240px; padding: 10px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); color: var(--text); font: inherit; text-align: left; cursor: pointer; }
 .form-node:hover { border-color: var(--accent); }
