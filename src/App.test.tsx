@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import App from "./App";
 import { sampleGraph } from "./mocks/sampleGraph";
+import { pickFromPicker } from "./test/prefillPicker";
 
 describe("App", () => {
   beforeEach(() => {
@@ -87,9 +88,7 @@ describe("App", () => {
     render(<App />);
     await userEvent.click(await screen.findByRole("button", { name: "Form D" }));
     await userEvent.click(screen.getByRole("button", { name: /^Email/ }));
-    await userEvent.click(
-      within(screen.getByRole("group", { name: /Form A/ })).getByRole("button", { name: "email" }),
-    );
+    await pickFromPicker("Form A", "email");
 
     await userEvent.click(screen.getByRole("button", { name: "Close Form D" }));
     await userEvent.click(screen.getByRole("button", { name: "Form D" }));

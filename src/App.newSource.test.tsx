@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import App from "./App";
 import { sampleGraph } from "./mocks/sampleGraph";
+import { pickFromPicker } from "./test/prefillPicker";
 
 // Register one extra source in the provider list, which is the only step
 // needed to add a source. Everything else in the app is left as it is.
@@ -33,10 +34,10 @@ describe("App with a newly registered data source", () => {
   it("offers the new source in the picker, after the built-in ones", async () => {
     await openEmailPickerForFormD();
 
-    const groups = screen.getAllByRole("group").map((group) => group.querySelector("legend")?.textContent);
+    const groups = screen.getAllByRole("group").map((group) => group.getAttribute("aria-label"));
     expect(groups).toEqual([
-      "Form Bdirect",
-      "Form Atransitive",
+      "Form B",
+      "Form A",
       "Action Properties",
       "Client Organization Properties",
       "Customer Record",
@@ -46,8 +47,7 @@ describe("App with a newly registered data source", () => {
   it("maps a field to the new source and shows it in the editor", async () => {
     await openEmailPickerForFormD();
 
-    const customerRecord = screen.getByRole("group", { name: "Customer Record" });
-    await userEvent.click(within(customerRecord).getByRole("button", { name: "phone" }));
+    await pickFromPicker("Customer Record", "phone");
 
     const editor = screen.getByRole("region", { name: "Prefill for Form D" });
     expect(within(editor).getByText("Customer Record.phone")).toBeInTheDocument();
@@ -55,8 +55,7 @@ describe("App with a newly registered data source", () => {
 
   it("clears a mapping to the new source like any other", async () => {
     await openEmailPickerForFormD();
-    const customerRecord = screen.getByRole("group", { name: "Customer Record" });
-    await userEvent.click(within(customerRecord).getByRole("button", { name: "phone" }));
+    await pickFromPicker("Customer Record", "phone");
 
     await userEvent.click(screen.getByRole("button", { name: "Clear prefill for Email" }));
 

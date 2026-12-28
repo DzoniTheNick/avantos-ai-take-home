@@ -64,12 +64,16 @@ body { margin: 0; background: var(--bg); }
 .modal__header { display: flex; justify-content: space-between; align-items: center; }
 .modal__title { font-size: 16px; margin: 0; }
 .modal__close { border: none; background: none; font-size: 22px; cursor: pointer; color: var(--muted); }
-.modal__search { margin: 12px 0; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; }
-.modal__groups { overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
-.modal__group { border: 1px solid var(--border); border-radius: 8px; margin: 0; padding: 8px 12px; }
-.modal__group-label { font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.modal__search-label { margin-top: 12px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.modal__search { margin: 6px 0 12px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; font: inherit; font-size: 14px; }
+.modal__groups { overflow-y: auto; display: flex; flex-direction: column; gap: 2px; }
+.modal__group-header { display: flex; align-items: center; gap: 8px; width: 100%; padding: 8px; border: none; border-radius: 6px; background: none; color: var(--text); font: inherit; font-size: 14px; font-weight: 600; text-align: left; cursor: pointer; }
+.modal__group-header:hover:enabled { background: var(--accent-soft); }
+.modal__group-header:disabled { cursor: default; }
+.modal__chevron { flex: none; color: var(--muted); transition: transform 0.15s; }
+.modal__chevron--open { transform: rotate(90deg); }
 .modal__badge { font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.03em; color: var(--accent); background: var(--accent-soft); padding: 1px 6px; border-radius: 999px; }
-.modal__options { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
-.modal__option { width: 100%; text-align: left; padding: 6px 8px; border: none; border-radius: 6px; background: none; cursor: pointer; font-size: 14px; }
+.modal__options { list-style: none; margin: 0; padding: 0 0 6px 32px; display: flex; flex-direction: column; gap: 2px; }
+.modal__option { width: 100%; text-align: left; padding: 6px 8px; border: none; border-radius: 6px; background: none; color: var(--text); font: inherit; font-size: 14px; cursor: pointer; }
 .modal__option:hover { background: var(--accent-soft); color: var(--accent); }
 .modal__empty { color: var(--muted); font-size: 14px; }

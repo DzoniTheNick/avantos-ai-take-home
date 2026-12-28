@@ -94,6 +94,10 @@ Each of the three is a separate source, so any of them can be left out. The
 first two are both produced by walking the DAG, and the modal tags each
 upstream form with a `direct` / `transitive` badge.
 
+The modal shows them as a collapsible tree. Every form and property group
+starts closed and opens from its header to show its fields. Searching holds
+every group with a match open, so a result is never hidden in a closed group.
+
 ---
 
 ## Architecture
@@ -126,6 +130,7 @@ src/
     PrefillEditor.tsx      a form's fields + their mappings
     PrefillField.tsx       one field row (set / empty)
     PrefillModal.tsx       source picker, aggregates all providers
+    PrefillOptionGroup.tsx one collapsible group in the picker
   App.tsx                  wires data + state + UI together
   mocks/                   Fixtures used by tests
     sampleGraph.ts           a trimmed copy of the mock server's graph
@@ -233,10 +238,11 @@ Tests cover each layer independently:
   cover every upstream form once; the registry aggregates groups from every
   provider.
 - `prefill/usePrefillMappings.test.ts` — set/clear semantics and node isolation.
-- `components/PrefillModal.test.tsx` — the modal renders options from all
+- `components/PrefillModal.test.tsx` — the modal lists the groups of all
   providers, shows only the sources it is given, and emits a correctly
-  composed `PrefillSource` on selection. It does the same for a made-up source
-  it has never seen.
+  composed `PrefillSource` on selection. Groups start closed and open and
+  close from their headers, and a search opens every group with a match. All
+  of it also holds for a made-up source the modal has never seen.
 - `App.newSource.test.tsx` — with a made-up source added to the provider list
   and nothing else changed, the source appears in the picker and can be mapped
   to a field and cleared.
