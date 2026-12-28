@@ -48,7 +48,7 @@ export function FormGraph({ graph, selectedNodeId, onSelect }: FormGraphProps) {
         elementsSelectable={false}
       >
         <Background />
-        <GraphToolbar nodes={nodes} />
+        <GraphToolbar nodes={nodes} onSelect={onSelect} />
       </ReactFlow>
     </section>
   );

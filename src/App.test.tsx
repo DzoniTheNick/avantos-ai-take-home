@@ -44,6 +44,18 @@ describe("App", () => {
     );
   });
 
+  it("opens a form picked from the graph's form menu", async () => {
+    render(<App />);
+    await screen.findByRole("button", { name: "Form A" });
+
+    await userEvent.hover(screen.getByRole("img", { name: "Go to a form" }));
+    await userEvent.click(
+      within(screen.getByRole("list", { name: "Forms" })).getByRole("button", { name: "Form D" }),
+    );
+
+    expect(screen.getByRole("region", { name: "Prefill for Form D" })).toBeInTheDocument();
+  });
+
   it("closes the open form from the editor's close button", async () => {
     render(<App />);
     await userEvent.click(await screen.findByRole("button", { name: "Form D" }));

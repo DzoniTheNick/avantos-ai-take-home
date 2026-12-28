@@ -7,16 +7,18 @@ const MOVE_DURATION_MS = 300;
 
 interface GraphToolbarProps {
   nodes: FormFlowNode[];
+  onSelect: (nodeId: string) => void;
 }
 
 /**
  * Navigation aids that float over the graph: a menu listing every form, which
- * centres the canvas on the one picked, zoom buttons, and a button that fits
- * the whole graph back into view. Must be rendered inside `<ReactFlow>`.
+ * selects the one picked and centres the canvas on it, zoom buttons, and a
+ * button that fits the whole graph back into view. Must be rendered inside
+ * `<ReactFlow>`.
  *
  * The menu is mouse-only: it is open while the pointer is over it.
  */
-export function GraphToolbar({ nodes }: GraphToolbarProps) {
+export function GraphToolbar({ nodes, onSelect }: GraphToolbarProps) {
   const { fitView, getInternalNode, getZoom, setCenter, zoomIn, zoomOut } =
     useReactFlow();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -60,7 +62,10 @@ export function GraphToolbar({ nodes }: GraphToolbarProps) {
                   <button
                     type="button"
                     className="graph-menu__item"
-                    onClick={() => centerOn(node.id)}
+                    onClick={() => {
+                      centerOn(node.id);
+                      onSelect(node.id);
+                    }}
                   >
                     {node.data.name}
                   </button>

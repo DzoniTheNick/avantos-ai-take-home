@@ -5,8 +5,8 @@ import { FormGraph } from "./FormGraph";
 import { sampleGraph, NODE_IDS } from "../mocks/sampleGraph";
 
 // The toolbar only works inside the canvas, so it is tested through FormGraph.
-async function renderGraph() {
-  const { container } = render(<FormGraph graph={sampleGraph} onSelect={vi.fn()} />);
+async function renderGraph(onSelect = vi.fn()) {
+  const { container } = render(<FormGraph graph={sampleGraph} onSelect={onSelect} />);
   // React Flow shows nodes only once it has measured them and fitted the view.
   await screen.findByRole("button", { name: "Form A" });
   return container;
@@ -96,6 +96,17 @@ describe("GraphToolbar", () => {
       expect(distance.x).toBeCloseTo(0, 1);
       expect(distance.y).toBeCloseTo(0, 1);
     });
+  });
+
+  it("selects the form picked from the menu", async () => {
+    const onSelect = vi.fn();
+    await renderGraph(onSelect);
+
+    await userEvent.hover(menuTrigger());
+    await userEvent.click(within(menu()).getByRole("button", { name: "Form D" }));
+
+    expect(onSelect).toHaveBeenCalledTimes(1);
+    expect(onSelect).toHaveBeenCalledWith(NODE_IDS.FORM_D);
   });
 
   it("zooms in and back out with the + and - buttons", async () => {
