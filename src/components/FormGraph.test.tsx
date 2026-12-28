@@ -22,6 +22,13 @@ describe("FormGraph", () => {
     expect(edges).toHaveLength(sampleGraph.edges.length);
   });
 
+  it("shows no library attribution link", async () => {
+    render(<FormGraph graph={sampleGraph} onSelect={vi.fn()} />);
+    await screen.findByRole("button", { name: "Form A" });
+
+    expect(screen.queryByRole("link")).not.toBeInTheDocument();
+  });
+
   it("reports the clicked form's node id", async () => {
     const onSelect = vi.fn();
     render(<FormGraph graph={sampleGraph} onSelect={onSelect} />);

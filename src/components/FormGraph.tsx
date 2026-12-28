@@ -5,8 +5,12 @@ import type { BlueprintGraph } from "../api/types";
 import { FormNode } from "./FormNode";
 import { toFlowEdges, toFlowNodes } from "./flowElements";
 
-// Defined once, outside the component: React Flow expects a stable object.
+// Defined once, outside the component: React Flow expects stable objects.
 const nodeTypes = { form: FormNode };
+// Hides the "React Flow" link in the corner of the canvas. The library asks
+// that this is only done with a Pro subscription and logs a reminder in
+// development: https://reactflow.dev/remove-attribution
+const proOptions = { hideAttribution: true };
 
 interface FormGraphProps {
   graph: BlueprintGraph;
@@ -32,6 +36,7 @@ export function FormGraph({ graph, selectedNodeId, onSelect }: FormGraphProps) {
         nodes={nodes}
         edges={edges}
         nodeTypes={nodeTypes}
+        proOptions={proOptions}
         onNodeClick={(_event, node) => onSelect(node.id)}
         fitView
         minZoom={0.25}
