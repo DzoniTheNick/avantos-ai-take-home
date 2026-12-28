@@ -18,11 +18,17 @@ const fitButton = () => screen.getByRole("button", { name: "Show the whole graph
 const menu = () => screen.getByRole("list", { name: "Forms" });
 const queryMenu = () => screen.queryByRole("list", { name: "Forms" });
 
+/** The canvas position and zoom, read from the transform React Flow applies. */
+function readViewport(container: HTMLElement) {
+  const transform = container.querySelector<HTMLElement>(".react-flow__viewport")!.style.transform;
+  const [x, y, zoom] = transform.match(/-?[\d.]+/g)!.map(Number);
+  return { x, y, zoom };
+}
+
 /** Where each node sits on screen, relative to the top-left of the canvas. */
 function nodeBoxes(container: HTMLElement) {
   const canvas = container.querySelector<HTMLElement>(".react-flow")!;
-  const transform = container.querySelector<HTMLElement>(".react-flow__viewport")!.style.transform;
-  const [x, y, zoom] = transform.match(/-?[\d.]+/g)!.map(Number);
+  const { x, y, zoom } = readViewport(container);
 
   const boxes = sampleGraph.nodes.map((node) => {
     const element = container.querySelector<HTMLElement>(`[data-id="${node.id}"]`)!;
@@ -90,6 +96,18 @@ describe("GraphToolbar", () => {
       expect(distance.x).toBeCloseTo(0, 1);
       expect(distance.y).toBeCloseTo(0, 1);
     });
+  });
+
+  it("zooms in and back out with the + and - buttons", async () => {
+    const container = await renderGraph();
+    const initialZoom = readViewport(container).zoom;
+
+    await userEvent.click(screen.getByRole("button", { name: "Zoom in" }));
+    await waitFor(() => expect(readViewport(container).zoom).toBeGreaterThan(initialZoom));
+    const zoomedIn = readViewport(container).zoom;
+
+    await userEvent.click(screen.getByRole("button", { name: "Zoom out" }));
+    await waitFor(() => expect(readViewport(container).zoom).toBeLessThan(zoomedIn));
   });
 
   it("brings every form back into view with the fit button", async () => {

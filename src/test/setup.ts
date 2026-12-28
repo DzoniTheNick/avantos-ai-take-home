@@ -31,18 +31,31 @@ Object.defineProperties(HTMLElement.prototype, {
 });
 
 class ResizeObserverStub implements ResizeObserver {
+  private pending: Element[] = [];
+
   constructor(private readonly callback: ResizeObserverCallback) {}
 
-  // Reported asynchronously, as in a browser: React Flow is not ready to
-  // receive measurements until it has finished mounting.
+  // As in a browser, everything observed in the same tick is reported in one
+  // batch, and only after React Flow has finished mounting. Reporting nodes
+  // one by one would make it fit the view to the first node alone.
   observe(target: Element) {
-    const contentRect = stubbedSize(target as HTMLElement);
-    queueMicrotask(() =>
-      this.callback([{ target, contentRect } as ResizeObserverEntry], this),
-    );
+    if (this.pending.length === 0) queueMicrotask(() => this.report());
+    this.pending.push(target);
   }
   unobserve() {}
   disconnect() {}
+
+  private report() {
+    const entries = this.pending.map(
+      (target) =>
+        ({
+          target,
+          contentRect: stubbedSize(target as HTMLElement),
+        }) as ResizeObserverEntry,
+    );
+    this.pending = [];
+    this.callback(entries, this);
+  }
 }
 globalThis.ResizeObserver = ResizeObserverStub;
 

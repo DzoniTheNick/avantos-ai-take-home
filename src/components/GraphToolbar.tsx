@@ -11,13 +11,14 @@ interface GraphToolbarProps {
 
 /**
  * Navigation aids that float over the graph: a menu listing every form, which
- * centres the canvas on the one picked, and a button that fits the whole graph
- * back into view. Must be rendered inside `<ReactFlow>`.
+ * centres the canvas on the one picked, zoom buttons, and a button that fits
+ * the whole graph back into view. Must be rendered inside `<ReactFlow>`.
  *
  * The menu is mouse-only: it is open while the pointer is over it.
  */
 export function GraphToolbar({ nodes }: GraphToolbarProps) {
-  const { fitView, getInternalNode, getZoom, setCenter } = useReactFlow();
+  const { fitView, getInternalNode, getZoom, setCenter, zoomIn, zoomOut } =
+    useReactFlow();
   const [menuOpen, setMenuOpen] = useState(false);
 
   const forms = [...nodes].sort((a, b) =>
@@ -69,6 +70,30 @@ export function GraphToolbar({ nodes }: GraphToolbarProps) {
           </div>
         )}
       </div>
+
+      <button
+        type="button"
+        className="graph-toolbar__button"
+        aria-label="Zoom in"
+        title="Zoom in"
+        onClick={() => void zoomIn({ duration: MOVE_DURATION_MS })}
+      >
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+          <path d="M12 5v14M5 12h14" />
+        </svg>
+      </button>
+
+      <button
+        type="button"
+        className="graph-toolbar__button"
+        aria-label="Zoom out"
+        title="Zoom out"
+        onClick={() => void zoomOut({ duration: MOVE_DURATION_MS })}
+      >
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+          <path d="M5 12h14" />
+        </svg>
+      </button>
 
       <button
         type="button"

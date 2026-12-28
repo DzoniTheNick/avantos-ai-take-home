@@ -70,9 +70,10 @@ The blueprint is drawn as a graph: one node per form, one edge per dependency,
 laid out at the positions the API returns. The graph is read-only; it can be
 panned and zoomed, and its nodes can be clicked or reached with the keyboard.
 
-Two controls sit in the graph's top-left corner. Hovering the first lists
-every form, and picking one centres the graph on it at the current zoom. The
-second fits the whole graph back into view.
+A row of controls sits in the graph's top-left corner. Hovering the burger
+icon lists every form, and picking one centres the graph on it at the current
+zoom. The `+` and `-` buttons zoom in and out, and the last button fits the
+whole graph back into view.
 
 No form is open to begin with. Clicking a form opens its **prefill editor**,
 which lists the form's data fields; the `×` in the editor's top-right corner
@@ -118,7 +119,7 @@ src/
   components/              Presentational React components
     FormGraph.tsx          the blueprint as a node graph (React Flow)
     FormNode.tsx           one form node on the graph
-    GraphToolbar.tsx       form menu and fit-view button over the graph
+    GraphToolbar.tsx       form menu, zoom and fit-view buttons over the graph
     flowElements.ts        blueprint nodes/edges -> React Flow nodes/edges
     PrefillEditor.tsx      a form's fields + their mappings
     PrefillField.tsx       one field row (set / empty)
@@ -227,8 +228,8 @@ Tests cover each layer independently:
 - `components/FormGraph.test.tsx` — the graph renders a node per form and an
   edge per dependency, and reports selection by mouse and keyboard.
 - `components/GraphToolbar.test.tsx` — the form menu opens on hover and
-  centres the graph on the form picked, and the fit button brings every form
-  back into view.
+  centres the graph on the form picked, the zoom buttons zoom, and the fit
+  button brings every form back into view.
 - `components/PrefillEditor.test.tsx` — the editor's close button asks the
   parent to close it.
 - `App.test.tsx` — the graph appears once the blueprint loads with no form
