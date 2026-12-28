@@ -1,42 +1,76 @@
-import { getAncestorIds, getDirectDependencyIds, indexNodesById } from "../../graph/traversal";
+import {
+  getDirectDependencyIds,
+  getTransitiveDependencyIds,
+  indexNodesById,
+} from "../../graph/traversal";
 import { getConfigurableFields } from "../fieldUtils";
-import type { PrefillProvider } from "../types";
+import type {
+  PrefillOptionGroup,
+  PrefillProvider,
+  PrefillProviderContext,
+} from "../types";
 
-/** Provider id stored on every form-field mapping. */
-export const FORM_FIELD_PROVIDER_ID = "form_field";
+/** Provider ids stored on the mappings these two sources create. */
+export const DIRECT_FORM_FIELDS_PROVIDER_ID = "direct_form_fields";
+export const TRANSITIVE_FORM_FIELDS_PROVIDER_ID = "transitive_form_fields";
 
 /**
- * Offers the fields of every upstream form as prefill sources — one group per
- * ancestor. This single provider covers both requirement 1 (direct
- * dependencies) and requirement 2 (transitive dependencies): "transitive" is
- * just an ancestor that is not a direct prerequisite. The relationship is
- * surfaced as a `badge` so the UI can distinguish them.
+ * One option group per upstream form, listing that form's fields. Shared by
+ * the two providers below, which differ only in which upstream forms they
+ * offer.
  */
-export const upstreamFormFieldsProvider: PrefillProvider = {
-  id: FORM_FIELD_PROVIDER_ID,
-  label: "Form fields",
-  getOptionGroups: ({ graph, targetNode, getFormForNode }) => {
-    const directIds = new Set(getDirectDependencyIds(graph, targetNode.id));
-    const nodesById = indexNodesById(graph);
+function formFieldGroups(
+  nodeIds: string[],
+  badge: string,
+  { graph, getFormForNode }: PrefillProviderContext,
+): PrefillOptionGroup[] {
+  const nodesById = indexNodesById(graph);
 
-    return getAncestorIds(graph, targetNode.id).flatMap((ancestorId) => {
-      const node = nodesById.get(ancestorId);
-      if (!node) return [];
+  return nodeIds.flatMap((nodeId) => {
+    const node = nodesById.get(nodeId);
+    const form = node && getFormForNode(node);
+    if (!node || !form) return [];
 
-      const form = getFormForNode(node);
-      if (!form) return [];
+    return [
+      {
+        id: node.id,
+        label: node.data.name,
+        badge,
+        options: getConfigurableFields(form).map((field) => ({
+          key: `${node.id}:${field.name}`,
+          label: field.name,
+        })),
+      },
+    ];
+  });
+}
 
-      return [
-        {
-          id: node.id,
-          label: node.data.name,
-          badge: directIds.has(ancestorId) ? "direct" : "transitive",
-          options: getConfigurableFields(form).map((field) => ({
-            key: `${node.id}:${field.name}`,
-            label: field.name,
-          })),
-        },
-      ];
-    });
-  },
+/**
+ * Fields of the forms the target form depends on directly, e.g. Form B for
+ * Form D.
+ */
+export const directFormFieldsProvider: PrefillProvider = {
+  id: DIRECT_FORM_FIELDS_PROVIDER_ID,
+  label: "Fields of direct dependencies",
+  getOptionGroups: (context) =>
+    formFieldGroups(
+      getDirectDependencyIds(context.graph, context.targetNode.id),
+      "direct",
+      context,
+    ),
+};
+
+/**
+ * Fields of the forms the target form depends on only through other forms,
+ * e.g. Form A for Form D.
+ */
+export const transitiveFormFieldsProvider: PrefillProvider = {
+  id: TRANSITIVE_FORM_FIELDS_PROVIDER_ID,
+  label: "Fields of transitive dependencies",
+  getOptionGroups: (context) =>
+    formFieldGroups(
+      getTransitiveDependencyIds(context.graph, context.targetNode.id),
+      "transitive",
+      context,
+    ),
 };

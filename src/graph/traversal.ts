@@ -41,3 +41,18 @@ export function getAncestorIds(
 
   return ordered;
 }
+
+/**
+ * Upstream forms a node depends on only through other forms, nearest first.
+ * A form that is a direct prerequisite and is also reachable through another
+ * form counts as direct, so it is not listed here.
+ *
+ * For Form D this yields [Form A].
+ */
+export function getTransitiveDependencyIds(
+  graph: BlueprintGraph,
+  nodeId: string,
+): string[] {
+  const directIds = new Set(getDirectDependencyIds(graph, nodeId));
+  return getAncestorIds(graph, nodeId).filter((id) => !directIds.has(id));
+}

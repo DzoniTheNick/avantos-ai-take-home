@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { sampleGraph, NODE_IDS } from "../mocks/sampleGraph";
-import { getAncestorIds, getDirectDependencyIds } from "./traversal";
+import type { BlueprintGraph } from "../api/types";
+import {
+  getAncestorIds,
+  getDirectDependencyIds,
+  getTransitiveDependencyIds,
+} from "./traversal";
 
 describe("graph traversal", () => {
   it("returns direct dependencies of Form D (just Form B)", () => {
@@ -33,5 +38,37 @@ describe("graph traversal", () => {
     );
     // Form A is reachable via two paths but must appear once.
     expect(ancestors.filter((id) => id === NODE_IDS.FORM_A)).toHaveLength(1);
+  });
+
+  it("returns only the forms reached through other forms as transitive (Form A for Form D)", () => {
+    expect(getTransitiveDependencyIds(sampleGraph, NODE_IDS.FORM_D)).toEqual([
+      NODE_IDS.FORM_A,
+    ]);
+  });
+
+  it("returns no transitive dependencies when every upstream form is direct", () => {
+    expect(getTransitiveDependencyIds(sampleGraph, NODE_IDS.FORM_B)).toEqual([]);
+    expect(getTransitiveDependencyIds(sampleGraph, NODE_IDS.FORM_A)).toEqual([]);
+  });
+
+  it("counts a form that is both direct and reachable through another form as direct", () => {
+    // Form D now lists Form A as a prerequisite as well as reaching it through Form B.
+    const graph: BlueprintGraph = {
+      ...sampleGraph,
+      nodes: sampleGraph.nodes.map((node) =>
+        node.id === NODE_IDS.FORM_D
+          ? {
+              ...node,
+              data: { ...node.data, prerequisites: [NODE_IDS.FORM_B, NODE_IDS.FORM_A] },
+            }
+          : node,
+      ),
+    };
+
+    expect(getDirectDependencyIds(graph, NODE_IDS.FORM_D)).toEqual([
+      NODE_IDS.FORM_B,
+      NODE_IDS.FORM_A,
+    ]);
+    expect(getTransitiveDependencyIds(graph, NODE_IDS.FORM_D)).toEqual([]);
   });
 });

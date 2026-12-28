@@ -1,8 +1,10 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { PrefillModal } from "./PrefillModal";
 import { prefillProviders } from "../prefill/providers";
+import { globalDataProvider } from "../prefill/providers/globalData";
+import { directFormFieldsProvider } from "../prefill/providers/upstreamFormFields";
 import { createFormResolver } from "../graph/formLookup";
 import { sampleGraph, NODE_IDS } from "../mocks/sampleGraph";
 import type { PrefillProviderContext } from "../prefill/types";
@@ -43,14 +45,31 @@ describe("PrefillModal", () => {
       />,
     );
 
-    // Narrow to Form A's email option via search, then click it.
-    await userEvent.type(screen.getByPlaceholderText("Search fields"), "email");
-    const emailButtons = screen.getAllByRole("button", { name: "email" });
-    await userEvent.click(emailButtons[emailButtons.length - 1]);
+    const formA = screen.getByRole("group", { name: /Form A/ });
+    await userEvent.click(within(formA).getByRole("button", { name: "email" }));
 
     expect(onSelect).toHaveBeenCalledTimes(1);
-    const arg = onSelect.mock.calls[0][0];
-    expect(arg.providerId).toBe("form_field");
-    expect(arg.label).toMatch(/^Form [AB]\.email$/);
+    expect(onSelect).toHaveBeenCalledWith({
+      providerId: "transitive_form_fields",
+      optionKey: `${NODE_IDS.FORM_A}:email`,
+      label: "Form A.email",
+    });
+  });
+
+  it("offers only the sources it is given", () => {
+    render(
+      <PrefillModal
+        fieldTitle="Email"
+        providers={[directFormFieldsProvider, globalDataProvider]}
+        context={context()}
+        onSelect={vi.fn()}
+        onClose={vi.fn()}
+      />,
+    );
+
+    // Direct dependencies and global data are on; transitive dependencies are off.
+    expect(screen.getByRole("group", { name: /Form B/ })).toBeInTheDocument();
+    expect(screen.getByRole("group", { name: "Action Properties" })).toBeInTheDocument();
+    expect(screen.queryByRole("group", { name: /Form A/ })).not.toBeInTheDocument();
   });
 });

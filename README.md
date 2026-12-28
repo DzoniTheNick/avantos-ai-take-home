@@ -90,8 +90,9 @@ The modal aggregates options from every registered data source:
 2. Fields of forms it **transitively depends on** (e.g. Form A for Form D).
 3. **Global data** (Action Properties, Client Organization Properties — mocked).
 
-Direct and transitive dependencies are both produced by walking the DAG; the
-modal tags each upstream form with a `direct` / `transitive` badge.
+Each of the three is a separate source, so any of them can be left out. The
+first two are both produced by walking the DAG, and the modal tags each
+upstream form with a `direct` / `transitive` badge.
 
 ---
 
@@ -114,7 +115,7 @@ src/
     fieldUtils.ts          which fields of a form are configurable
     usePrefillMappings.ts  in-memory store: node -> field -> source
     providers/
-      upstreamFormFields.ts  source #1 & #2 (direct + transitive form fields)
+      upstreamFormFields.ts  sources #1 and #2 (direct, transitive form fields)
       globalData.ts          source #3 (global properties)
       index.ts               THE REGISTRY — the single extension point
   components/              Presentational React components
@@ -152,14 +153,16 @@ All active providers live in one array:
 ```ts
 // src/prefill/providers/index.ts
 export const prefillProviders: PrefillProvider[] = [
-  upstreamFormFieldsProvider, // direct + transitive form fields
-  globalDataProvider,         // global properties
+  directFormFieldsProvider,     // fields of direct dependencies
+  transitiveFormFieldsProvider, // fields of transitive dependencies
+  globalDataProvider,           // global properties
 ];
 ```
 
-This is what makes "any combination of these data sources can be used without
-code changes" true: the modal iterates the array, so adding/removing/reordering
-sources is an edit to this one list.
+The modal iterates this array and knows nothing about the individual sources,
+so any combination of them is a matter of which entries the list contains:
+adding, removing or reordering a source is an edit to this one list and to no
+other code.
 
 ---
 
@@ -189,15 +192,16 @@ Suppose you want to add a "Tenant settings" source.
    ```
 
    A provider may use the `context` (graph / target node / form resolver) to
-   compute options dynamically — that is exactly how the upstream-form provider
-   walks the DAG.
+   compute options dynamically — that is exactly how the two form-field
+   providers walk the DAG.
 
 2. **Register it** by appending to the array in
    `src/prefill/providers/index.ts`:
 
    ```ts
    export const prefillProviders: PrefillProvider[] = [
-     upstreamFormFieldsProvider,
+     directFormFieldsProvider,
+     transitiveFormFieldsProvider,
      globalDataProvider,
      tenantSettingsProvider, // <-- new source appears in the modal automatically
    ];
@@ -217,13 +221,16 @@ npm run test:run
 Tests cover each layer independently:
 
 - `graph/traversal.test.ts` — direct vs transitive dependency resolution, BFS
-  ordering, and de-duplication of a shared root (Form A reached via two paths).
-- `prefill/providers.test.ts` — the upstream provider emits one group per
-  ancestor with correct `direct`/`transitive` badges and option keys; the
-  registry aggregates groups from every provider.
+  ordering, de-duplication of a shared root (Form A reached via two paths), and
+  a form that is both direct and reachable through another form.
+- `prefill/providers.test.ts` — the direct and transitive providers each offer
+  only their own forms, with the right badges and option keys, and together
+  cover every upstream form once; the registry aggregates groups from every
+  provider.
 - `prefill/usePrefillMappings.test.ts` — set/clear semantics and node isolation.
 - `components/PrefillModal.test.tsx` — the modal renders options from all
-  providers and emits a correctly composed `PrefillSource` on selection.
+  providers, shows only the sources it is given, and emits a correctly
+  composed `PrefillSource` on selection.
 - `components/flowElements.test.ts` — blueprint nodes and edges are mapped to
   React Flow's shape, with selection and connected sides flagged.
 - `components/FormGraph.test.tsx` — the graph renders a node per form and an
