@@ -52,18 +52,19 @@ client works against a real backend.
 
 ### Scripts
 
-| Command                | Description                                |
-| ---------------------- | ------------------------------------------ |
-| `npm run dev`          | Start the dev server (Vite under nodemon)  |
-| `npm run mock-server`  | Start the mock API without Docker          |
-| `npm run build`        | Type-check and build for production        |
-| `npm run preview`      | Preview the production build               |
-| `npm run typecheck`    | Type-check only                            |
-| `npm run lint`         | Lint with ESLint; warnings count as errors |
-| `npm run format`       | Format every file with Prettier            |
-| `npm run format:check` | Report files Prettier would change         |
-| `npm test`             | Run tests in watch mode                    |
-| `npm run test:run`     | Run tests once (CI)                        |
+| Command                | Description                                       |
+| ---------------------- | ------------------------------------------------- |
+| `npm run dev`          | Start the dev server (Vite under nodemon)         |
+| `npm run mock-server`  | Start the mock API without Docker                 |
+| `npm run build`        | Type-check and build for production               |
+| `npm run preview`      | Preview the production build                      |
+| `npm run typecheck`    | Type-check only                                   |
+| `npm run lint`         | Lint with ESLint; warnings count as errors        |
+| `npm run format`       | Format every file with Prettier                   |
+| `npm run format:check` | Report files Prettier would change                |
+| `npm run check`        | Format check, lint, typecheck and tests in one go |
+| `npm test`             | Run tests in watch mode                           |
+| `npm run test:run`     | Run tests once (CI)                               |
 
 ---
 
@@ -266,6 +267,17 @@ Tests cover each layer independently:
 React Flow measures the page with browser APIs that jsdom lacks, so
 `src/test/setup.ts` provides small stand-ins that give the canvas and the nodes
 realistic sizes.
+
+---
+
+## Checks
+
+`npm run check` runs everything that has to pass: the Prettier format check,
+ESLint, the TypeScript typecheck and the tests.
+
+It also runs automatically before every commit, so a commit that fails any of
+them is refused. The git hook that does this lives in `.husky/pre-commit` and
+is set up by `npm install`.
 
 ---
 
