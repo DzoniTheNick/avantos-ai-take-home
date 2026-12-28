@@ -111,6 +111,19 @@ describe("GraphToolbar", () => {
     expect(onSelect).toHaveBeenCalledWith(NODE_IDS.FORM_D);
   });
 
+  it("puts the zoom buttons in the bottom-left corner, + above -", async () => {
+    await renderGraph();
+    const zoomIn = screen.getByRole("button", { name: "Zoom in" });
+    const zoomOut = screen.getByRole("button", { name: "Zoom out" });
+    const corner = zoomIn.closest(".react-flow__panel");
+
+    expect(corner).toHaveClass("bottom", "left");
+    expect(corner).toContainElement(zoomOut);
+    expect(corner).not.toContainElement(fitButton());
+    // They are stacked in document order, so + must come before -.
+    expect(zoomIn.compareDocumentPosition(zoomOut)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+  });
+
   it("zooms in and back out with the + and - buttons", async () => {
     const container = await renderGraph();
     const initialZoom = readViewport(container).zoom;

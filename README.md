@@ -70,11 +70,11 @@ The blueprint is drawn as a graph: one node per form, one edge per dependency,
 laid out at the positions the API returns. The graph is read-only; it can be
 panned and zoomed, and its nodes can be clicked or reached with the keyboard.
 
-A row of controls sits in the graph's top-left corner. Hovering the burger
-icon lists every form; picking one centres the graph on it at the current
-zoom and opens its prefill editor. The `+` and `-` buttons zoom in and out,
-and the last button returns to the overview: it fits the whole graph back into
-view and closes the open form.
+Controls float over the graph. In the top-left corner, hovering the burger
+icon lists every form; picking one centres the graph on it at the current zoom
+and opens its prefill editor. The button next to it returns to the overview:
+it fits the whole graph back into view and closes the open form. In the
+bottom-left corner, `+` and `-` zoom in and out.
 
 No form is open to begin with. Clicking a form opens its **prefill editor**,
 which lists the form's data fields; the `×` in the editor's top-right corner
@@ -120,7 +120,7 @@ src/
   components/              Presentational React components
     FormGraph.tsx          the blueprint as a node graph (React Flow)
     FormNode.tsx           one form node on the graph
-    GraphToolbar.tsx       form menu, zoom and fit-view buttons over the graph
+    GraphToolbar.tsx       controls over the graph: form menu, fit view, zoom
     flowElements.ts        blueprint nodes/edges -> React Flow nodes/edges
     PrefillEditor.tsx      a form's fields + their mappings
     PrefillField.tsx       one field row (set / empty)
