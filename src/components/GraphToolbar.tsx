@@ -1,5 +1,4 @@
-import { useId, useRef, useState } from "react";
-import type { FocusEvent, KeyboardEvent } from "react";
+import { useState } from "react";
 import { Panel, useReactFlow } from "@xyflow/react";
 import type { FormFlowNode } from "./flowElements";
 
@@ -15,13 +14,11 @@ interface GraphToolbarProps {
  * centres the canvas on the one picked, and a button that fits the whole graph
  * back into view. Must be rendered inside `<ReactFlow>`.
  *
- * The menu opens on hover and on keyboard focus, and Escape closes it.
+ * The menu is mouse-only: it is open while the pointer is over it.
  */
 export function GraphToolbar({ nodes }: GraphToolbarProps) {
   const { fitView, getInternalNode, getZoom, setCenter } = useReactFlow();
   const [menuOpen, setMenuOpen] = useState(false);
-  const menuButtonRef = useRef<HTMLButtonElement>(null);
-  const menuId = useId();
 
   const forms = [...nodes].sort((a, b) =>
     a.data.name.localeCompare(b.data.name),
@@ -41,46 +38,22 @@ export function GraphToolbar({ nodes }: GraphToolbarProps) {
     });
   }
 
-  // Focus moving between the menu's own elements must not open or close it.
-  function movesWithinMenu(event: FocusEvent<HTMLDivElement>) {
-    return event.currentTarget.contains(event.relatedTarget);
-  }
-
-  function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
-    if (event.key !== "Escape") return;
-    // Hand focus back to the menu button before the list disappears, so it is
-    // not lost along with the focused list item.
-    menuButtonRef.current?.focus();
-    setMenuOpen(false);
-  }
-
   return (
     <Panel position="top-left" className="graph-toolbar">
       <div
         className="graph-menu"
         onMouseEnter={() => setMenuOpen(true)}
         onMouseLeave={() => setMenuOpen(false)}
-        onFocus={(event) => !movesWithinMenu(event) && setMenuOpen(true)}
-        onBlur={(event) => !movesWithinMenu(event) && setMenuOpen(false)}
-        onKeyDown={handleKeyDown}
       >
-        <button
-          ref={menuButtonRef}
-          type="button"
-          className="graph-toolbar__button"
-          aria-label="Go to a form"
-          aria-expanded={menuOpen}
-          aria-controls={menuId}
-          onClick={() => setMenuOpen(true)}
-        >
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+        <div className="graph-toolbar__button graph-menu__trigger">
+          <svg role="img" aria-label="Go to a form" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
             <path d="M4 7h16M4 12h16M4 17h16" />
           </svg>
-        </button>
+        </div>
 
         {menuOpen && (
           <div className="graph-menu__popup">
-            <ul id={menuId} className="graph-menu__list" aria-label="Forms">
+            <ul className="graph-menu__list" aria-label="Forms">
               {forms.map((node) => (
                 <li key={node.id}>
                   <button

@@ -70,9 +70,9 @@ The blueprint is drawn as a graph: one node per form, one edge per dependency,
 laid out at the positions the API returns. The graph is read-only; it can be
 panned and zoomed, and its nodes can be clicked or reached with the keyboard.
 
-Two buttons sit in the graph's top-left corner. Hovering or focusing the first
-lists every form, and picking one centres the graph on it at the current zoom.
-The second fits the whole graph back into view.
+Two controls sit in the graph's top-left corner. Hovering the first lists
+every form, and picking one centres the graph on it at the current zoom. The
+second fits the whole graph back into view.
 
 No form is open to begin with. Clicking a form opens its **prefill editor**,
 which lists the form's data fields; the `×` in the editor's top-right corner
@@ -226,9 +226,9 @@ Tests cover each layer independently:
   React Flow's shape, with selection and connected sides flagged.
 - `components/FormGraph.test.tsx` — the graph renders a node per form and an
   edge per dependency, and reports selection by mouse and keyboard.
-- `components/GraphToolbar.test.tsx` — the form menu opens on hover and on
-  focus, centres the graph on the form picked, and the fit button brings every
-  form back into view.
+- `components/GraphToolbar.test.tsx` — the form menu opens on hover and
+  centres the graph on the form picked, and the fit button brings every form
+  back into view.
 - `components/PrefillEditor.test.tsx` — the editor's close button asks the
   parent to close it.
 - `App.test.tsx` — the graph appears once the blueprint loads with no form

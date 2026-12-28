@@ -1,4 +1,4 @@
-import { act, render, screen, waitFor, within } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { FormGraph } from "./FormGraph";
@@ -12,10 +12,9 @@ async function renderGraph() {
   return container;
 }
 
-const menuButton = () => screen.getByRole("button", { name: "Go to a form" });
+/** The burger icon that the pointer hovers to open the menu. */
+const menuTrigger = () => screen.getByRole("img", { name: "Go to a form" });
 const fitButton = () => screen.getByRole("button", { name: "Show the whole graph" });
-/** Move keyboard focus straight to an element, as tabbing to it would. */
-const focus = (element: HTMLElement) => act(() => element.focus());
 const menu = () => screen.getByRole("list", { name: "Forms" });
 const queryMenu = () => screen.queryByRole("list", { name: "Forms" });
 
@@ -56,21 +55,21 @@ function everyNodeIsInView(container: HTMLElement) {
 }
 
 describe("GraphToolbar", () => {
-  it("keeps the menu closed until its button is hovered", async () => {
+  it("keeps the menu closed until its icon is hovered", async () => {
     await renderGraph();
     expect(queryMenu()).not.toBeInTheDocument();
 
-    await userEvent.hover(menuButton());
+    await userEvent.hover(menuTrigger());
     expect(menu()).toBeInTheDocument();
 
-    await userEvent.unhover(menuButton());
+    await userEvent.unhover(menuTrigger());
     expect(queryMenu()).not.toBeInTheDocument();
   });
 
   it("lists every form by name, in alphabetical order", async () => {
     await renderGraph();
 
-    await userEvent.hover(menuButton());
+    await userEvent.hover(menuTrigger());
 
     const names = within(menu())
       .getAllByRole("button")
@@ -78,36 +77,12 @@ describe("GraphToolbar", () => {
     expect(names).toEqual(["Form A", "Form B", "Form C", "Form D", "Form E", "Form F"]);
   });
 
-  it("opens on keyboard focus and closes on Escape, keeping focus on its button", async () => {
-    await renderGraph();
-
-    focus(menuButton());
-    expect(menu()).toBeInTheDocument();
-
-    await userEvent.tab();
-    expect(within(menu()).getByRole("button", { name: "Form A" })).toHaveFocus();
-
-    await userEvent.keyboard("{Escape}");
-    expect(queryMenu()).not.toBeInTheDocument();
-    expect(menuButton()).toHaveFocus();
-  });
-
-  it("closes when focus leaves the menu", async () => {
-    await renderGraph();
-    focus(menuButton());
-    expect(menu()).toBeInTheDocument();
-
-    focus(fitButton());
-
-    expect(queryMenu()).not.toBeInTheDocument();
-  });
-
   it("centres the canvas on the form picked from the menu", async () => {
     const container = await renderGraph();
     // Form F is the right-most form, so it starts well away from the centre.
     expect(Math.abs(distanceFromCentre(container, NODE_IDS.FORM_F).x)).toBeGreaterThan(100);
 
-    await userEvent.hover(menuButton());
+    await userEvent.hover(menuTrigger());
     await userEvent.click(within(menu()).getByRole("button", { name: "Form F" }));
 
     await waitFor(() => {
@@ -119,7 +94,7 @@ describe("GraphToolbar", () => {
 
   it("brings every form back into view with the fit button", async () => {
     const container = await renderGraph();
-    await userEvent.hover(menuButton());
+    await userEvent.hover(menuTrigger());
     await userEvent.click(within(menu()).getByRole("button", { name: "Form F" }));
     // With Form F in the centre, the forms on the left are pushed out of view.
     await waitFor(() => expect(everyNodeIsInView(container)).toBe(false));
