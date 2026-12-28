@@ -22,11 +22,11 @@ describe("FormGraph", () => {
     expect(edges).toHaveLength(sampleGraph.edges.length);
   });
 
-  it("shows no library attribution link", async () => {
+  it("credits React Flow with its attribution link", async () => {
     render(<FormGraph graph={sampleGraph} onSelect={vi.fn()} onDeselect={vi.fn()} />);
     await screen.findByRole("button", { name: "Form A" });
 
-    expect(screen.queryByRole("link")).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "React Flow attribution" })).toBeInTheDocument();
   });
 
   it("reports the clicked form's node id", async () => {
